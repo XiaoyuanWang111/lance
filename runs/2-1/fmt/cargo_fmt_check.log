@@ -1,0 +1,178 @@
+Diff in /home/runner/lance/rust/lance/src/dataset/scanner/fts.rs:1438:
+         let segment_groups = futures::future::try_join_all(columns.into_iter().map(|column| {
+             let phrase_columns = &phrase_columns;
+             async move {
+-                let index = self.fts_index_metadata(&column, document_granularity)
++                let index = self
++                    .fts_index_metadata(&column, document_granularity)
+                     .await?;
+                 let Some(index) = index else {
+                     return Ok(None);
+Diff in /home/runner/lance/rust/lance/src/dataset/scanner/fts.rs:1468:
+                     && has_bounded_query_local_residual_rows(&unindexed_fragments);
+                 if !unindexed_fragments.is_empty()
+                     && (!self.fast_search || unindexed_fragments.len() == target_fragments.len())
+-                    && !(has_bounded_residual
+-                        && unindexed_fragments.len() < target_fragments.len())
++                    && !(has_bounded_residual && unindexed_fragments.len() < target_fragments.len())
+                 {
+                     // Flat and posting-backed leaves do not share a document
+                     // domain, so preserve the exact fallback for partial index
+Diff in /home/runner/lance/rust/lance/src/dataset/scanner/fts.rs:1481:
+                 }
+                 let segments = match overlay_plan {
+                     FtsOverlayPlan::Unchanged(Some(segments)) => segments,
+-                    FtsOverlayPlan::Unchanged(None) => {
+-                        self.fts_segments(&column, document_granularity)
+-                            .await?
+-                            .ok_or_else(|| {
+-                                Error::invalid_input(format!(
+-                                    "No Inverted index found for column {column}"
+-                                ))
+-                            })?
+-                    }
++                    FtsOverlayPlan::Unchanged(None) => self
++                        .fts_segments(&column, document_granularity)
++                        .await?
++                        .ok_or_else(|| {
++                            Error::invalid_input(format!(
++                                "No Inverted index found for column {column}"
++                            ))
++                        })?,
+                     FtsOverlayPlan::RowLevel { .. } | FtsOverlayPlan::FullScan => return Ok(None),
+                 };
+                 if has_bounded_residual && !unindexed_fragments.is_empty() {
+Diff in /home/runner/lance/rust/lance/src/dataset/scanner/fts.rs:1511:
+                 }
+ 
+                 if cross_column {
+-                    let details = futures::future::try_join_all(
+-                        segments.iter().map(|segment| {
++                    let details =
++                        futures::future::try_join_all(segments.iter().map(|segment| {
+                             load_physical_fts_details(&self.dataset, &column, segment)
+-                        }),
+-                    )
+-                    .await?;
++                        }))
++                        .await?;
+                     if phrase_columns.contains(&column)
+                         && details.iter().any(|details| !details.with_position)
+                     {
+Diff in /home/runner/lance/rust/lance/src/dataset/tests/dataset_fts_plan_state.rs:671:
+         let batch = scanner.try_into_batch().await.unwrap();
+         let ids = batch["id"].as_primitive::<Int32Type>().values();
+         let scores = batch["_score"].as_primitive::<Float32Type>().values();
+-        let mut found = ids.iter().copied().zip(scores.iter().copied()).collect::<Vec<_>>();
++        let mut found = ids
++            .iter()
++            .copied()
++            .zip(scores.iter().copied())
++            .collect::<Vec<_>>();
+         found.sort_by_key(|(id, _)| *id);
+         rows.push(found);
+     }
+Diff in /home/runner/lance/rust/lance/src/dataset/tests/dataset_index.rs:7442:
+         .await
+         .unwrap();
+ 
+-    for (phrase, expected) in [("lance search", lance_search_count), ("full text", full_text_count)]
+-    {
++    for (phrase, expected) in [
++        ("lance search", lance_search_count),
++        ("full text", full_text_count),
++    ] {
+         let result = dataset
+             .scan()
+             .project(&["id"])
+Diff in /home/runner/lance/rust/lance/src/dataset/tests/dataset_index.rs:7549:
+     }
+     let ids = (0..texts.len() as u64).collect::<Vec<_>>();
+     let batch = arrow_array::record_batch!(("id", UInt64, ids), ("text", Utf8, texts)).unwrap();
+-    let query = FullTextSearchQuery::new_query(PhraseQuery::new("the brown foxes".to_owned()).into());
++    let query =
++        FullTextSearchQuery::new_query(PhraseQuery::new("the brown foxes".to_owned()).into());
+     let mut rows = Vec::with_capacity(2);
+     for with_position in [true, false] {
+         let mut dataset = Dataset::write(
+Diff in /home/runner/lance/rust/lance/src/dataset/tests/dataset_index.rs:7581:
+         let result = scanner.try_into_batch().await.unwrap();
+         let ids = result["id"].as_primitive::<UInt64Type>().values();
+         let scores = result[SCORE_COL].as_primitive::<Float32Type>().values();
+-        let mut found = ids.iter().copied().zip(scores.iter().copied()).collect::<Vec<_>>();
++        let mut found = ids
++            .iter()
++            .copied()
++            .zip(scores.iter().copied())
++            .collect::<Vec<_>>();
+         found.sort_by_key(|(id, _)| *id);
+         rows.push(found);
+         if !with_position && limit == Some(10) {
+Diff in /home/runner/lance/rust/lance/src/io/exec/fts/phrase_text.rs:130:
+ impl PhraseTextSearch {
+     /// The first `limit` phrase matches in the index's order, or every match
+     /// for `None`: what a positional search with these params returns.
+-    pub(super) async fn search(
+-        &self,
+-        limit: Option<usize>,
+-    ) -> Result<FtsSearchResults<ScoredDoc>> {
+-        let resolved =
+-            resolve_fts_field(self.dataset.schema(), &self.column, DocumentGranularity::Row)?;
++    pub(super) async fn search(&self, limit: Option<usize>) -> Result<FtsSearchResults<ScoredDoc>> {
++        let resolved = resolve_fts_field(
++            self.dataset.schema(),
++            &self.column,
++            DocumentGranularity::Row,
++        )?;
+         let projection = ProjectionRequest::try_from_columns(
+             [resolved.root_column.as_str()],
+             self.dataset.schema(),
+Diff in /home/runner/lance/rust/lance/src/io/exec/fts/phrase_text.rs:184:
+                             .iter()
+                             .map(|document| document.row_id)
+                             .filter(|row_id| !answers.contains_key(row_id))
+-                            .take(text_batch_size(limit - confirmed, num_matched, answers.len()))
++                            .take(text_batch_size(
++                                limit - confirmed,
++                                num_matched,
++                                answers.len(),
++                            ))
+                             .collect::<Vec<_>>();
+                         let matched = confirmer.confirm(rows.clone()).await?;
+                         num_matched += matched.iter().filter(|matched| **matched).count();
+Diff in /home/runner/lance/rust/lance-index/src/scalar/inverted/index/tests/same_position_union.rs:7:
+ use datafusion_execution::memory_pool::{GreedyMemoryPool, MemoryPool, PeakRecordingPool};
+ 
+ use super::*;
+-use crate::scalar::inverted::{FtsSearchMemory, PhraseTextMatcher};
+ use crate::scalar::inverted::compound::compound_search;
+ use crate::scalar::inverted::index::partition::PostingLoadOptions;
+ use crate::scalar::inverted::query::{BooleanQuery, FtsQuery, MatchQuery, Occur};
+Diff in /home/runner/lance/rust/lance-index/src/scalar/inverted/index/tests/same_position_union.rs:14:
+ use crate::scalar::inverted::wand::{MemberSplit, PostingIterator};
++use crate::scalar::inverted::{FtsSearchMemory, PhraseTextMatcher};
+ 
+ /// Identifier surfaces whose analyzed forms share or almost share tokens. With
+ /// the default `lower_case`, `hashmap` and `datatype` index the originals of
+Diff in /home/runner/lance/rust/lance-index/src/scalar/inverted/index/tests/same_position_union.rs:732:
+ 
+ #[rstest::rstest]
+ #[tokio::test]
+-async fn test_phrase_text_matcher_agrees_with_positions_on_code(
+-    #[values(0, 2)] phrase_slop: u32,
+-) {
++async fn test_phrase_text_matcher_agrees_with_positions_on_code(#[values(0, 2)] phrase_slop: u32) {
+     let mut num_hits = 0;
+     for seed in SAME_POSITION_SEEDS {
+         let docs = generate_same_position_corpus(seed);
+Diff in /home/runner/lance/rust/lance-index/src/scalar/inverted/wand/phrase.rs:221:
+             return Ok(false);
+         }
+         // Members of one clause interleave; a stored clause is merged the same way.
+-        positions.iter_mut().for_each(|clause| clause.sort_unstable());
++        positions
++            .iter_mut()
++            .for_each(|clause| clause.sort_unstable());
+         if self.slop == 0 {
+             let frequencies = positions
+                 .iter()

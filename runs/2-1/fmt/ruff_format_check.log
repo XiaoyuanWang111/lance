@@ -1,0 +1,15 @@
+--- python/tests/test_scalar_index.py
++++ python/tests/test_scalar_index.py
+@@ -3601,9 +3601,7 @@
+     ds = lance.write_dataset(
+         phrase_fallback_table(0, 1200, 0), path, max_rows_per_file=400
+     )
+-    ds.create_scalar_index(
+-        "text", "INVERTED", with_position=with_position, **params
+-    )
++    ds.create_scalar_index("text", "INVERTED", with_position=with_position, **params)
+     if layout == "one_segment":
+         return ds
+     ds = lance.write_dataset(phrase_fallback_table(1200, 400, 1), path, mode="append")
+
+1 file would be reformatted, 198 files already formatted

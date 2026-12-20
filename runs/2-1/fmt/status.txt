@@ -1,0 +1,4 @@
+cargo_fmt_check rc=1 min=0
+typos rc=0 min=0
+ruff_format_check rc=1 min=0
+ruff_check rc=0 min=0

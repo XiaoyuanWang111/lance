@@ -1,0 +1,35 @@
+== 2026-12-20T03:17:44Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  16G   0B   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   33G  112G  23% /
+/dev/root       145G   33G  112G  23% /
+== 2026-12-20T03:18:31Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T03:18:39Z [0 min] lance branch head af332db266cfed5db1b7f97df2a0c19be939ad96 (expected af332db266cfed5db1b7f97df2a0c19be939ad96), base 3b0dc8a085fb546350a8eeff086923373c451017
+info: syncing channel updates for 1.98.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: component clippy is up to date
+info: component rustfmt is up to date
+info: downloading component rust-analyzer
+== 2026-12-20T03:18:47Z [1 min] toolchain: rustc 1.98.1 (48a229cea 2026-09-01) / cargo 1.98.1 (797e8a9bc 2026-08-05)
+== 2026-12-20T03:18:47Z [1 min] restored target: none
+== 2026-12-20T03:18:47Z [1 min] start cargo_fmt_check: cargo fmt --all -- --check
+== 2026-12-20T03:19:00Z [1 min] end cargo_fmt_check rc=1 0 min
+== 2026-12-20T03:19:00Z [1 min] start typos: /tmp/typos
+== 2026-12-20T03:19:02Z [1 min] end typos rc=0 0 min
+== 2026-12-20T03:19:04Z [1 min] start ruff_format_check: ruff format --check --diff python
+== 2026-12-20T03:19:04Z [1 min] end ruff_format_check rc=1 0 min
+== 2026-12-20T03:19:04Z [1 min] start ruff_check: ruff check python
+== 2026-12-20T03:19:04Z [1 min] end ruff_check rc=0 0 min
+ python/python/tests/test_scalar_index.py           |  4 +--
+ .../inverted/index/tests/same_position_union.rs    |  6 ++--
+ .../lance-index/src/scalar/inverted/wand/phrase.rs |  4 ++-
+ rust/lance/src/dataset/scanner/fts.rs              | 32 ++++++++++------------
+ .../src/dataset/tests/dataset_fts_plan_state.rs    |  6 +++-
+ rust/lance/src/dataset/tests/dataset_index.rs      | 15 +++++++---
+ rust/lance/src/io/exec/fts/phrase_text.rs          | 18 +++++++-----
+ 7 files changed, 48 insertions(+), 37 deletions(-)
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          11           0           3          14
+Swap:             15           0          15
+== 2026-12-20T03:19:18Z [1 min] done
