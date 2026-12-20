@@ -1,0 +1,72 @@
+🍹 Building a mixed python/rust project
+🐍 Found CPython 3.11 at /home/runner/lance/python/.venv-311/bin/python
+🔗 Found pyo3 bindings with abi3-py3.11 support
+   Compiling pyo3-ffi v0.29.3
+   Compiling pyo3 v0.29.3
+   Compiling lance-jsonb v17.0.0-beta.2 (/home/runner/lance/rust/lance-jsonb)
+   Compiling lance-derive v17.0.0-beta.2 (/home/runner/lance/rust/lance-derive)
+   Compiling lance-bitpacking v17.0.0-beta.2 (/home/runner/lance/rust/compression/bitpacking)
+   Compiling fsst v17.0.0-beta.2 (/home/runner/lance/rust/compression/fsst)
+   Compiling lance-linalg v17.0.0-beta.2 (/home/runner/lance/rust/lance-linalg)
+   Compiling lance-arrow v17.0.0-beta.2 (/home/runner/lance/rust/lance-arrow)
+   Compiling arrow-pyarrow v59.3.3
+   Compiling arrow v59.3.3
+   Compiling lance-tokenizer v17.0.0-beta.2 (/home/runner/lance/rust/lance-tokenizer)
+   Compiling datafusion-common v55.3.0
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+   Compiling pythonize v0.29.0
+   Compiling datafusion-proto-common v55.3.0
+   Compiling datafusion-expr-common v55.3.0
+   Compiling datafusion-proto-models v55.3.0
+   Compiling datafusion-physical-expr-common v55.3.0
+   Compiling datafusion-functions-aggregate-common v55.3.0
+   Compiling datafusion-functions-window-common v55.3.0
+   Compiling datafusion-expr v55.3.0
+   Compiling datafusion-physical-expr v55.3.0
+   Compiling datafusion-execution v55.3.0
+   Compiling datafusion-functions v55.3.0
+   Compiling datafusion-functions-aggregate v55.2.0
+   Compiling datafusion-functions-nested v55.2.0
+   Compiling datafusion-physical-plan v55.2.0
+   Compiling datafusion-sql v55.2.0
+   Compiling datafusion-physical-expr-adapter v55.2.0
+   Compiling datafusion-functions-window v55.2.0
+   Compiling datafusion-session v55.2.0
+   Compiling lance-core v17.0.0-beta.2 (/home/runner/lance/rust/lance-core)
+   Compiling lance-namespace v17.0.0-beta.2 (/home/runner/lance/rust/lance-namespace)
+   Compiling datafusion-datasource v55.2.0
+   Compiling lance-io v17.0.0-beta.2 (/home/runner/lance/rust/lance-io)
+   Compiling lance-select v17.0.0-beta.2 (/home/runner/lance/rust/lance-select)
+   Compiling datafusion-catalog v55.2.0
+   Compiling datafusion-datasource-arrow v55.2.0
+   Compiling datafusion-datasource-csv v55.2.0
+   Compiling datafusion-pruning v55.2.0
+   Compiling datafusion-datasource-json v55.2.0
+   Compiling datafusion-physical-optimizer v55.2.0
+   Compiling datafusion-optimizer v55.2.0
+   Compiling lance-datafusion-exec v17.0.0-beta.2 (/home/runner/lance/rust/lance-datafusion-exec)
+   Compiling lance-index-core v17.0.0-beta.2 (/home/runner/lance/rust/lance-index-core)
+   Compiling lance-index-utils v17.0.0-beta.2 (/home/runner/lance/rust/lance-index-utils)
+   Compiling lance-io-ffi v17.0.0-beta.2 (/home/runner/lance/rust/lance-io-ffi)
+   Compiling lance-encoding v17.0.0-beta.2 (/home/runner/lance/rust/lance-encoding)
+   Compiling lance-file v17.0.0-beta.2 (/home/runner/lance/rust/lance-file)
+   Compiling lance-table v17.0.0-beta.2 (/home/runner/lance/rust/lance-table)
+   Compiling lance-table-runtime v17.0.0-beta.2 (/home/runner/lance/rust/lance-table-runtime)
+   Compiling datafusion-functions-table v55.2.0
+   Compiling datafusion-catalog-listing v55.2.0
+   Compiling datafusion v55.2.0
+   Compiling datafusion-proto v55.2.0
+   Compiling datafusion-ffi v55.2.0
+   Compiling datafusion-substrait v55.2.0
+   Compiling geodatafusion v0.6.0
+   Compiling lance-datafusion v17.0.0-beta.2 (/home/runner/lance/rust/lance-datafusion)
+   Compiling lance-index v17.0.0-beta.2 (/home/runner/lance/rust/lance-index)
+   Compiling lance-geo v17.0.0-beta.2 (/home/runner/lance/rust/lance-geo)
+   Compiling lance v17.0.0-beta.2 (/home/runner/lance/rust/lance)
+   Compiling lance-namespace-impls v17.0.0-beta.2 (/home/runner/lance/rust/lance-namespace-impls)
+   Compiling pylance v17.0.0-beta.2 (/home/runner/lance/python)
+    Finished `ci` profile [unoptimized] target(s) in 8m 23s
+📦 Built wheel for abi3 Python ≥ 3.11 to /home/runner/fb1-wheels/ci-311/pylance-17.0.0b2-cp311-abi3-linux_x86_64.whl
