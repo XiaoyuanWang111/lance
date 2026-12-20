@@ -1,0 +1,36 @@
+== 2026-12-20T03:43:11Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  24G   0B   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   41G  104G  28% /
+/dev/root       145G   41G  104G  28% /
+== 2026-12-20T03:43:58Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T03:44:06Z [0 min] lance branch head fe8033230d9683c27d4f1ed54e0c667315ba62a7 (expected fe8033230d9683c27d4f1ed54e0c667315ba62a7), base 3b0dc8a085fb546350a8eeff086923373c451017
+info: syncing channel updates for 1.98.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: component clippy is up to date
+info: component rustfmt is up to date
+info: downloading component rust-analyzer
+== 2026-12-20T03:44:14Z [1 min] toolchain: rustc 1.98.1 (48a229cea 2026-09-01) / cargo 1.98.1 (797e8a9bc 2026-08-05)
+== 2026-12-20T03:44:14Z [1 min] restored target: none
+== 2026-12-20T03:44:14Z [1 min] start build_lib_tests: timeout 180m cargo test --profile ci --locked -p lance --lib --no-run
+== 2026-12-20T03:55:39Z [12 min] end build_lib_tests rc=0 11 min
+== 2026-12-20T03:55:39Z [12 min] start lib_fallback_top_k: cargo test --profile ci --locked -p lance --lib -- phrase_without_positions positions_top_k
+== 2026-12-20T03:55:41Z [12 min] end lib_fallback_top_k rc=0 0 min
+== 2026-12-20T03:55:41Z [12 min] start lib_dataset_index: cargo test --profile ci --locked -p lance --lib -- dataset::tests::dataset_index
+== 2026-12-20T03:55:53Z [12 min] end lib_dataset_index rc=0 0 min
+== 2026-12-20T03:55:53Z [12 min] start lib_pagination_fts: cargo test --profile ci --locked -p lance --lib -- dataset::scanner::pagination_fts
+== 2026-12-20T03:55:54Z [12 min] end lib_pagination_fts rc=0 0 min
+== 2026-12-20T03:55:54Z [12 min] start lib_fts_plan_state: cargo test --profile ci --locked -p lance --lib -- dataset::tests::dataset_fts
+== 2026-12-20T03:56:03Z [12 min] end lib_fts_plan_state rc=0 0 min
+== 2026-12-20T03:56:03Z [12 min] start lib_exec_fts: cargo test --profile ci --locked -p lance --lib -- io::exec::fts
+== 2026-12-20T03:56:06Z [12 min] end lib_exec_fts rc=0 0 min
+== 2026-12-20T03:56:06Z [12 min] start lib_scanner: cargo test --profile ci --locked -p lance --lib -- dataset::scanner::
+== 2026-12-20T03:56:18Z [13 min] end lib_scanner rc=0 0 min
+== 2026-12-20T03:56:18Z [13 min] start lib_all: timeout 75m cargo test --profile ci --locked -p lance --lib
+== 2026-12-20T04:03:21Z [20 min] end lib_all rc=0 7 min
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          11           0           3          14
+Swap:             23           0          23
+4.1G	/home/runner/fb1-target
+== 2026-12-20T04:03:21Z [20 min] done
