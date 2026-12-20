@@ -7,7 +7,7 @@ set -uo pipefail
 TASK="${1:?task}"
 WB="$GITHUB_WORKSPACE/wb/ci_lance"
 : "${OUT:?}"
-BASE=3b0dc8a085fb546350a8eeff086923373c451017
+BASE=e618740a4443f9fc805027d7c207f89e720efb55
 HEAD_SHA="$(cat "$WB/HEAD_SHA")"
 LANCE="$HOME/lance"
 DATA="$HOME/fb1-data"
