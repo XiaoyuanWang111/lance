@@ -1,0 +1,40 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_phrase_without_positions_warns_once ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-2/test_phrase_without_positions_0')
+capfd = <_pytest.capture.CaptureFixture object at 0x7f2cd1c17890>
+
+    def test_phrase_without_positions_warns_once(tmp_path, capfd):
+        message = "has no positions: the phrase query is answered"
+        data = phrase_fallback_table(0, 300, 0)
+        query = PhraseQuery("quick brown fox", "text")
+        ds = lance.write_dataset(data, tmp_path / "positions", max_rows_per_file=100)
+        ds.create_scalar_index("text", "INVERTED", with_position=True)
+        ds.to_table(full_text_query=query, limit=10)
+        assert message not in capfd.readouterr().err
+    
+        ds = lance.write_dataset(data, tmp_path / "no_positions", max_rows_per_file=100)
+        ds.create_scalar_index("text", "INVERTED", with_position=False)
+        ds = lance.write_dataset(
+            phrase_fallback_table(300, 100, 1), tmp_path / "no_positions", mode="append"
+        )
+        ds.optimize.optimize_indices(num_indices_to_merge=0)
+        ds.to_table(full_text_query=query, limit=10)
+>       assert capfd.readouterr().err.count(message) == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0xd5ceb8>('has no positions: the phrase query is answered')
+E        +    where <built-in method count of str object at 0xd5ceb8> = ''.count
+E        +      where '' = CaptureResult(out='', err='').err
+E        +        where CaptureResult(out='', err='') = readouterr()
+E        +          where readouterr = <_pytest.capture.CaptureFixture object at 0x7f2cd1c17890>.readouterr
+
+python/tests/test_scalar_index.py:3779: AssertionError
+=========================== short test summary info ============================
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_warns_once - AssertionError: assert 0 == 1
+ +  where 0 = <built-in method count of str object at 0xd5ceb8>('has no positions: the phrase query is answered')
+ +    where <built-in method count of str object at 0xd5ceb8> = ''.count
+ +      where '' = CaptureResult(out='', err='').err
+ +        where CaptureResult(out='', err='') = readouterr()
+ +          where readouterr = <_pytest.capture.CaptureFixture object at 0x7f2cd1c17890>.readouterr
+1 failed, 528 deselected in 1.76s
