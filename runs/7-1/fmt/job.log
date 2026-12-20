@@ -1,0 +1,27 @@
+== 2026-12-20T06:35:27Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  16G   0B   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   33G  112G  23% /
+/dev/root       145G   33G  112G  23% /
+== 2026-12-20T06:36:07Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T06:36:16Z [0 min] lance branch head ad96ccaf9e1ab97cfc712cdbfaf30c0386bc48f8 (expected ad96ccaf9e1ab97cfc712cdbfaf30c0386bc48f8), base e618740a4443f9fc805027d7c207f89e720efb55
+info: syncing channel updates for 1.98.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: component clippy is up to date
+info: component rustfmt is up to date
+info: downloading component rust-analyzer
+== 2026-12-20T06:36:27Z [1 min] toolchain: rustc 1.98.1 (48a229cea 2026-09-01) / cargo 1.98.1 (797e8a9bc 2026-08-05)
+== 2026-12-20T06:36:27Z [1 min] restored target: none
+== 2026-12-20T06:36:27Z [1 min] start cargo_fmt_check: cargo fmt --all -- --check
+== 2026-12-20T06:36:49Z [1 min] end cargo_fmt_check rc=0 0 min
+== 2026-12-20T06:36:50Z [1 min] start typos: /tmp/typos
+== 2026-12-20T06:36:53Z [1 min] end typos rc=0 0 min
+== 2026-12-20T06:36:56Z [1 min] start ruff_format_check: ruff format --check --diff python
+== 2026-12-20T06:36:56Z [1 min] end ruff_format_check rc=0 0 min
+== 2026-12-20T06:36:56Z [1 min] start ruff_check: ruff check python
+== 2026-12-20T06:36:56Z [1 min] end ruff_check rc=0 0 min
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          11           0           3          14
+Swap:             15           0          15
+== 2026-12-20T06:37:19Z [1 min] done
