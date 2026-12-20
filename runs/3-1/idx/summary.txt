@@ -1,0 +1,5 @@
+## build_index_tests
+## index_phrase_tests
+test result: ok. 162 passed; 0 failed; 0 ignored; 0 measured; 5534 filtered out; finished in 15.69s
+## index_lib
+test result: ok. 5691 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 159.01s

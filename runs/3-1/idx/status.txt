@@ -1,0 +1,3 @@
+build_index_tests rc=0 min=6
+index_phrase_tests rc=0 min=0
+index_lib rc=0 min=2
