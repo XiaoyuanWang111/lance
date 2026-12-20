@@ -10,7 +10,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: lance-ci
+  # One run per pushed commit; runs of different commits go in parallel.
+  group: lance-ci-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   run:
@@ -22,30 +23,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - task: smoke
-            minutes: 10
-          - task: bench
-            minutes: 220
-          - task: tests
-            minutes: 180
-          - task: lint
+          - task: fmt
+            minutes: 40
+            cache: none
+          - task: clippy
             minutes: 150
+            cache: none
+          - task: idx
+            minutes: 150
+            cache: none
           - task: libtest
-            minutes: 285
-          - task: libmain
-            minutes: 90
+            minutes: 330
+          - task: mut
+            minutes: 330
             cache: libtest
           - task: pytest
-            minutes: 150
-          - task: pyfull
-            minutes: 120
-            cache: pytest
-          - task: benchplans
-            minutes: 90
-            cache: bench
-          - task: fmt
-            minutes: 30
-            cache: lint
+            minutes: 300
+          - task: bench
+            minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,7 +48,7 @@ jobs:
       - name: Select
         id: sel
         run: |
-          # ci_lance/TASKS lists the tasks this push runs (all four when absent).
+          # ci_lance/TASKS lists the tasks this push runs (all of them when absent).
           if [ ! -f wb/ci_lance/TASKS ] || grep -qw "${{ matrix.task }}" wb/ci_lance/TASKS; then
             echo "run=yes" >> "$GITHUB_OUTPUT"
           fi
@@ -63,16 +58,18 @@ jobs:
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/hostedtoolcache
           df -h / /mnt || true
       - uses: actions/cache@v4
-        if: steps.sel.outputs.run == 'yes'
+        if: steps.sel.outputs.run == 'yes' && matrix.cache != 'none'
         with:
           path: |
             ~/.cargo/registry/index/
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
-            ~/lt1-target
-          key: lt1-${{ matrix.cache || matrix.task }}-07677997-v1
+            ~/fb1-target
+            ~/fb1-data
+            ~/fb1-wheels
+          key: fb1-${{ matrix.cache || matrix.task }}-3b0dc8a0-v1
           restore-keys: |
-            lt1-${{ matrix.cache || matrix.task }}-
+            fb1-${{ matrix.cache || matrix.task }}-
       - name: Job
         if: steps.sel.outputs.run == 'yes'
         env:
