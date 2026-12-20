@@ -1,0 +1,42 @@
+== 2026-12-20T05:18:51Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  24G   0B   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   45G  100G  31% /
+/dev/root       145G   45G  100G  31% /
+== 2026-12-20T05:19:21Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T05:19:30Z [0 min] lance branch head a0a018f8d01376ad2650a95c239a96be14bcc55f (expected a0a018f8d01376ad2650a95c239a96be14bcc55f), base 3b0dc8a085fb546350a8eeff086923373c451017
+info: syncing channel updates for 1.98.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: component clippy is up to date
+info: component rustfmt is up to date
+info: downloading component rust-analyzer
+== 2026-12-20T05:19:40Z [0 min] toolchain: rustc 1.98.1 (48a229cea 2026-09-01) / cargo 1.98.1 (797e8a9bc 2026-08-05)
+== 2026-12-20T05:19:40Z [0 min] restored target: 4.1G	/home/runner/fb1-target
+== 2026-12-20T05:19:40Z [0 min] start build_lib_tests: timeout 180m cargo test --profile ci --locked -p lance --lib --no-run
+== 2026-12-20T05:29:53Z [11 min] end build_lib_tests rc=0 10 min
+== 2026-12-20T05:29:53Z [11 min] start mut_base: cargo test --profile ci --locked -p lance --lib -- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k
+== 2026-12-20T05:29:55Z [11 min] end mut_base rc=0 0 min
+== 2026-12-20T05:29:55Z [11 min] start mutate_m1: mutate m1
+== 2026-12-20T05:29:57Z [11 min] end mutate_m1 rc=0 0 min
+== 2026-12-20T05:29:57Z [11 min] start mut_m1_build: cargo test --profile ci --locked -p lance --lib --no-run
+== 2026-12-20T05:38:29Z [19 min] end mut_m1_build rc=0 8 min
+== 2026-12-20T05:38:29Z [19 min] start mut_m1_test: cargo test --profile ci --locked -p lance --lib -- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k
+== 2026-12-20T05:38:31Z [19 min] end mut_m1_test rc=101 0 min
+== 2026-12-20T05:38:33Z [19 min] start mutate_m2: mutate m2
+== 2026-12-20T05:38:33Z [19 min] end mutate_m2 rc=0 0 min
+== 2026-12-20T05:38:33Z [19 min] start mut_m2_build: cargo test --profile ci --locked -p lance --lib --no-run
+== 2026-12-20T05:46:28Z [27 min] end mut_m2_build rc=0 7 min
+== 2026-12-20T05:46:28Z [27 min] start mut_m2_test: cargo test --profile ci --locked -p lance --lib -- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k
+== 2026-12-20T05:46:30Z [27 min] end mut_m2_test rc=101 0 min
+== 2026-12-20T05:46:30Z [27 min] start mutate_m3: mutate m3
+== 2026-12-20T05:46:30Z [27 min] end mutate_m3 rc=0 0 min
+== 2026-12-20T05:46:30Z [27 min] start mut_m3_build: cargo test --profile ci --locked -p lance --lib --no-run
+== 2026-12-20T05:54:37Z [35 min] end mut_m3_build rc=0 8 min
+== 2026-12-20T05:54:37Z [35 min] start mut_m3_test: cargo test --profile ci --locked -p lance --lib -- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k
+== 2026-12-20T05:54:39Z [35 min] end mut_m3_test rc=101 0 min
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          10           0           3          13
+Swap:             23           0          23
+4.1G	/home/runner/fb1-target
+== 2026-12-20T05:54:39Z [35 min] done

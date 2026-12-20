@@ -1,0 +1,59 @@
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+    Finished `ci` profile [unoptimized] target(s) in 1.53s
+     Running unittests src/lib.rs (/home/runner/fb1-target/ci/deps/lance-16c78b2e80e293a7)
+
+running 5 tests
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff ... FAILED
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1 ... FAILED
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_4_all_matches ... FAILED
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10 ... FAILED
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_5_unlimited ... ok
+
+failures:
+
+---- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff stdout ----
+
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff' (3731) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7615:5:
+assertion `left == right` failed
+  left: 0
+ right: 30
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1 stdout ----
+
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1' (3729) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7615:5:
+assertion `left == right` failed
+  left: 0
+ right: 1
+
+---- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_4_all_matches stdout ----
+
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_4_all_matches' (3732) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7615:5:
+assertion `left == right` failed
+  left: 0
+ right: 40
+
+---- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10 stdout ----
+
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (3730) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7608:13:
+AnalyzeExec verbose=true, elapsed=5.302782ms, metrics=[]
+  TracedExec, elapsed=5.302782ms, metrics=[]
+    ProjectionExec: elapsed=5.302782ms, expr=[id@2 as id, _score@1 as _score], metrics=[output_rows=0, elapsed_compute=1ns, output_bytes=0.0 B, output_batches=0, expr_0_eval_time=1ns, expr_1_eval_time=1ns]
+      LanceRead: elapsed=5.277507ms, uri=phrase_positions_false/data, projection=[id], source=stream(_rowaddr), metrics=[output_rows=0, elapsed_compute=1ns, output_bytes=0.0 B, output_batches=0, fragments_scanned=0, ranges_scanned=0, rows_scanned=0, bytes_read=0, iops=0, requests=0]
+        GlobalLimitExec: elapsed=5.271503ms, skip=0, fetch=10, metrics=[output_rows=0, elapsed_compute=144ns, output_bytes=0.0 B, output_batches=1]
+          PhraseQuery: elapsed=5.184831ms, column=text, query=the brown foxes, tokenized_query=[("the", 0), ("brown", 1), ("foxes", 2)], metrics=[output_rows=0, elapsed_compute=5.08ms, output_bytes=0.0 B, output_batches=0, index_cache_hits=9, index_cache_misses=0, index_comparisons=1.50 K, index_segments_skipped=0, indices_loaded=0, partitions_searched=1, parts_loaded=0, phrase_text_rechecks=64, bytes_read=0, iops=0, requests=0, scorer_build_ms=0, fts_segment_bind_duration=1ns, index_cpu_queue_wait_time=1ns, index_distance_topk_time=1ns, index_open_time=1ns, index_partition_load_time=1ns, index_partition_prepare_time=1ns, index_prefilter_wait_time=1ns, index_query_prepare_time=1ns, index_result_materialize_time=1ns, index_search_time=1ns]
+
+
+
+failures:
+    dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1
+    dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10
+    dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff
+    dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_4_all_matches
+
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 17868 filtered out; finished in 0.26s
+
+error: test failed, to rerun pass `-p lance --lib`

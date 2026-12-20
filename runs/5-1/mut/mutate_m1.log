@@ -1,0 +1,15 @@
+ rust/lance/src/io/exec/fts/phrase_text.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/rust/lance/src/io/exec/fts/phrase_text.rs b/rust/lance/src/io/exec/fts/phrase_text.rs
+index 8938ea5f9..befaf0a9c 100644
+--- a/rust/lance/src/io/exec/fts/phrase_text.rs
++++ b/rust/lance/src/io/exec/fts/phrase_text.rs
+@@ -220,7 +220,7 @@ impl PhraseTextSearch {
+                     }
+                 }
+             }
+-            let exhausted = candidates.rows.len() < searched;
++            let exhausted = candidates.rows.len() <= searched;
+             if confirmed == limit || exhausted || searched == usize::MAX {
+                 candidates
+                     .rows
