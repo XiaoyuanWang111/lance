@@ -185,6 +185,29 @@ pytests() {
   rm -rf "$WHEELS/ci-m4" "$WHEELS/ci-branch"
 }
 
+# Lance's "Python Linux 3.11 x86_64" job on the branch: the wheel built as pytests does, on
+# Python 3.11 with the [tests,ray] extras and CPU torch, then the whole suite with lance's
+# arguments (`make test PYTEST_WORKERS=auto`); Rust log lines are dropped from the log.
+py311_suite() {
+  "$1" -m pytest -vvv -s --durations=30 -n auto --dist loadgroup python/tests 2>&1 |
+    grep -vE '^\[[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+Z (WARN|INFO|DEBUG|TRACE) '
+  return "${PIPESTATUS[0]}"
+}
+
+py311() {
+  python_env
+  cd python || return 0
+  local py=.venv-311/bin/python
+  uv venv -q --python 3.11 .venv-311 && uv pip install -q --python $py maturin
+  run build_wheel_311 timeout 90m .venv-311/bin/maturin build --profile ci --compatibility linux -i $py --out "$WHEELS/ci-311" || return 0
+  uv pip install -q --python $py "$(ls "$WHEELS"/ci-311/pylance-*.whl)[tests,ray]" >"$OUT/pip_311.log" 2>&1
+  uv pip install -q --python $py torch --index-url https://download.pytorch.org/whl/cpu >>"$OUT/pip_311.log" 2>&1
+  uv pip freeze --python $py >"$OUT/freeze_311.txt" 2>&1
+  CI=true run py311_suite timeout 120m py311_suite $py
+  cd ..
+  rm -rf "$WHEELS/ci-311"
+}
+
 # Release wheels of the base and the branch; the corpora; datasets with and without
 # positions; exactness, latency, bytes read and re-checks; plans of the positional
 # indexes on both builds; the sloppy-phrase reproducer on the base.
@@ -283,6 +306,7 @@ case "$TASK" in
   mut) mut ;;
   pytest) pytests ;;
   bench) bench ;;
+  py311) py311 ;;
   *) log "unknown task $TASK" ;;
 esac
 free -g | tee -a "$OUT/steps.log"

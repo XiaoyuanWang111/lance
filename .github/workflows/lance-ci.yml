@@ -41,6 +41,9 @@ jobs:
             minutes: 300
           - task: bench
             minutes: 330
+          - task: py311
+            minutes: 240
+            cache: pytest
     steps:
       - uses: actions/checkout@v4
         with:
