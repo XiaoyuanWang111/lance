@@ -1,0 +1,21 @@
+== 2026-12-20T03:17:51Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  16G   0B   -1
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   32G  113G  23% /
+/dev/mapper/cow-root  145G   32G  113G  23% /
+== 2026-12-20T03:18:48Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T03:18:55Z [1 min] lance branch head af332db266cfed5db1b7f97df2a0c19be939ad96 (expected af332db266cfed5db1b7f97df2a0c19be939ad96), base 3b0dc8a085fb546350a8eeff086923373c451017
+== 2026-12-20T03:19:04Z [1 min] toolchain: rustc 1.98.1 (48a229cea 2026-09-01) / cargo 1.98.1 (797e8a9bc 2026-08-05)
+== 2026-12-20T03:19:04Z [1 min] restored target: none
+== 2026-12-20T03:19:04Z [1 min] start build_index_tests: cargo test --profile ci --locked -p lance-index --lib --no-run
+== 2026-12-20T03:23:37Z [5 min] end build_index_tests rc=0 4 min
+== 2026-12-20T03:23:37Z [5 min] start index_phrase_tests: cargo test --profile ci --locked -p lance-index --lib -- same_position_union phrase
+== 2026-12-20T03:23:48Z [5 min] end index_phrase_tests rc=0 0 min
+== 2026-12-20T03:23:48Z [5 min] start index_lib: timeout 90m cargo test --profile ci --locked -p lance-index --lib
+== 2026-12-20T03:25:18Z [7 min] end index_lib rc=0 1 min
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
+Swap:             15           0          15
+2.5G	/home/runner/fb1-target
+== 2026-12-20T03:25:19Z [7 min] done
