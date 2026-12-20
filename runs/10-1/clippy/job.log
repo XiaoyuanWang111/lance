@@ -1,0 +1,22 @@
+== 2026-12-20T10:18:42Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  16G   0B   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   33G  112G  23% /
+/dev/root       145G   33G  112G  23% /
+== 2026-12-20T10:19:41Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T10:19:49Z [1 min] lance branch head 271a8935481ecc53ea05a0fb1b101099af37e154 (expected 271a8935481ecc53ea05a0fb1b101099af37e154), base ae8f0e3e16d8290dd7b3b78b21d100e67fb7d368
+info: syncing channel updates for 1.98.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: component clippy is up to date
+info: component rustfmt is up to date
+info: downloading component rust-analyzer
+== 2026-12-20T10:19:59Z [1 min] toolchain: rustc 1.98.1 (48a229cea 2026-09-01) / cargo 1.98.1 (797e8a9bc 2026-08-05)
+== 2026-12-20T10:19:59Z [1 min] restored target: none
+== 2026-12-20T10:19:59Z [1 min] start clippy: cargo clippy --profile ci --locked -p lance-index -p lance --tests --benches -- -D warnings
+== 2026-12-20T10:27:50Z [9 min] end clippy rc=0 7 min
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+Swap:             15           0          15
+1.3G	/home/runner/fb1-target
+== 2026-12-20T10:27:51Z [9 min] done
