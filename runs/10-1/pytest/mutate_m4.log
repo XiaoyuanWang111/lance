@@ -1,0 +1,19 @@
+ rust/lance/src/io/exec/fts/phrase.rs | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+diff --git a/rust/lance/src/io/exec/fts/phrase.rs b/rust/lance/src/io/exec/fts/phrase.rs
+index ca908adb2..f6c00640e 100644
+--- a/rust/lance/src/io/exec/fts/phrase.rs
++++ b/rust/lance/src/io/exec/fts/phrase.rs
+@@ -685,11 +685,7 @@ impl ExecutionPlan for PhraseQueryExec {
+                     ))
+                     .into());
+                 }
+-                log::warn!(
+-                    "FTS index on column '{column}' has no positions: the phrase query is \
+-                     answered by re-reading the text of each candidate row; recreate the index \
+-                     with with_position=True for faster phrase queries"
+-                );
++                
+             }
+             let base_scorer = match (preset_base_scorer, shared_scorer) {
+                 (Some(scorer), _) => scorer,
