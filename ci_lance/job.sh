@@ -203,7 +203,8 @@ py311() {
   uv pip install -q --python $py "$(ls "$WHEELS"/ci-311/pylance-*.whl)[tests,ray]" >"$OUT/pip_311.log" 2>&1
   uv pip install -q --python $py torch --index-url https://download.pytorch.org/whl/cpu >>"$OUT/pip_311.log" 2>&1
   uv pip freeze --python $py >"$OUT/freeze_311.txt" 2>&1
-  CI=true run py311_suite timeout 120m py311_suite $py
+  export -f py311_suite
+  CI=true run py311_suite timeout 120m bash -c 'py311_suite "$0"' "$py"
   cd ..
   rm -rf "$WHEELS/ci-311"
 }
