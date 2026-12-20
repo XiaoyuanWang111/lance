@@ -1,0 +1,4 @@
+## build_wheel_branch
+error: implementation of `FnOnce` is not general enough
+error: could not compile `lance` (lib) due to 1 previous error
+💥 maturin failed
