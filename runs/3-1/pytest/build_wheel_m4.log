@@ -1,0 +1,12 @@
+🍹 Building a mixed python/rust project
+🐍 Found CPython 3.12 at /home/runner/lance/python/.venv-fb1/bin/python
+🔗 Found pyo3 bindings with abi3-py3.11 support
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+   Compiling lance v17.0.0-beta.2 (/home/runner/lance/rust/lance)
+   Compiling lance-namespace-impls v17.0.0-beta.2 (/home/runner/lance/rust/lance-namespace-impls)
+   Compiling pylance v17.0.0-beta.2 (/home/runner/lance/python)
+    Finished `ci` profile [unoptimized] target(s) in 2m 42s
+📦 Built wheel for abi3 Python ≥ 3.11 to /home/runner/fb1-wheels/ci-m4/pylance-17.0.0b2-cp311-abi3-linux_x86_64.whl

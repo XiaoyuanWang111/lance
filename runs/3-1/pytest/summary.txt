@@ -1,0 +1,92 @@
+## build_wheel_branch
+## pytest_fallback
+124 passed in 17.88s
+## pytest_scalar_index
+529 passed in 44.89s
+## ty_branch
+error[missing-module-member]: Module `lance.lance` has no member `IOStats`
+error[import-not-found]: Cannot resolve imported module `pyarrow._compute`
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.update_schema_metadata` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.update_field_metadata` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to `_MergeInsertBuilder.__init__` is incorrect
+error[too-many-positional-arguments]: Too many positional arguments to `object.__init__`: expected 1, got 3
+error[invalid-assignment]: Object of type `str` is not assignable to `Literal["BTREE", "BITMAP", "LABEL_LIST", "INVERTED", "FTS", ... omitted 6 literals] | IndexConfig`
+error[invalid-argument-type]: Argument to function `one_pass_train_ivf_pq_on_accelerator` is incorrect
+error[invalid-argument-type]: Argument to function `one_pass_train_ivf_pq_on_accelerator` is incorrect
+error[invalid-argument-type]: Argument to function `one_pass_train_ivf_pq_on_accelerator` is incorrect
+error[invalid-argument-type]: Argument to function `one_pass_assign_ivf_pq_on_accelerator` is incorrect
+error[invalid-argument-type]: Argument to function `build_vector_index_on_cuvs` is incorrect
+error[invalid-argument-type]: Argument to function `build_vector_index_on_cuvs` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset._create_index_impl` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.create_scalar_index` is incorrect
+error[invalid-argument-type]: Argument is incorrect
+error[invalid-argument-type]: Argument is incorrect
+error[invalid-assignment]: Invalid subscript assignment with key of type `int` and value of type `None | Literal[""]` on object of type `list[str]`
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to function `dataset` is incorrect
+error[invalid-argument-type]: Argument to `MatchQuery.__init__` is incorrect
+## ty_base
+error[missing-module-member]: Module `lance.lance` has no member `IOStats`
+error[import-not-found]: Cannot resolve imported module `pyarrow._compute`
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.update_schema_metadata` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.update_field_metadata` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.scanner` is incorrect
+error[invalid-argument-type]: Argument to `_MergeInsertBuilder.__init__` is incorrect
+error[too-many-positional-arguments]: Too many positional arguments to `object.__init__`: expected 1, got 3
+error[invalid-assignment]: Object of type `str` is not assignable to `Literal["BTREE", "BITMAP", "LABEL_LIST", "INVERTED", "FTS", ... omitted 6 literals] | IndexConfig`
+error[invalid-argument-type]: Argument to function `one_pass_train_ivf_pq_on_accelerator` is incorrect
+error[invalid-argument-type]: Argument to function `one_pass_train_ivf_pq_on_accelerator` is incorrect
+error[invalid-argument-type]: Argument to function `one_pass_train_ivf_pq_on_accelerator` is incorrect
+error[invalid-argument-type]: Argument to function `one_pass_assign_ivf_pq_on_accelerator` is incorrect
+error[invalid-argument-type]: Argument to function `build_vector_index_on_cuvs` is incorrect
+error[invalid-argument-type]: Argument to function `build_vector_index_on_cuvs` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset._create_index_impl` is incorrect
+error[invalid-argument-type]: Argument to bound method `LanceDataset.create_scalar_index` is incorrect
+error[invalid-argument-type]: Argument is incorrect
+error[invalid-argument-type]: Argument is incorrect
+error[invalid-assignment]: Invalid subscript assignment with key of type `int` and value of type `None | Literal[""]` on object of type `list[str]`
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to bound method `ScannerBuilder.nearest` is incorrect
+error[invalid-argument-type]: Argument to function `dataset` is incorrect
+error[invalid-argument-type]: Argument to `MatchQuery.__init__` is incorrect
+## mutate_m4
+## build_wheel_m4
+## pytest_m4
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_warns_once - AssertionError: assert 0 == 1
+1 failed, 528 deselected in 1.62s
