@@ -1,0 +1,11 @@
+build_lib_tests rc=0 min=8
+mut_base rc=0 min=0
+mutate_m1 rc=0 min=0
+mut_m1_build rc=0 min=6
+mut_m1_test rc=101 min=0
+mutate_m2 rc=0 min=0
+mut_m2_build rc=0 min=7
+mut_m2_test rc=101 min=0
+mutate_m3 rc=0 min=0
+mut_m3_build rc=0 min=6
+mut_m3_test rc=101 min=0

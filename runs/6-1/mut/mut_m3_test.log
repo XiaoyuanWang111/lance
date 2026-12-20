@@ -1,0 +1,45 @@
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+    Finished `ci` profile [unoptimized] target(s) in 1.10s
+     Running unittests src/lib.rs (/home/runner/fb1-target/ci/deps/lance-16c78b2e80e293a7)
+
+running 5 tests
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff ... FAILED
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_4_all_matches ... ok
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1 ... FAILED
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10 ... FAILED
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_5_unlimited ... ok
+
+failures:
+
+---- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff stdout ----
+
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff' (3899) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7628:5:
+assertion `left == right` failed
+  left: [(1668, 0.18450058), (1681, 0.18450058), (1694, 0.18450058), (1707, 0.18450058), (1720, 0.20771477), (1733, 0.20771477), (1746, 0.20771477), (1759, 0.20771477), (1772, 0.2376115), (1785, 0.2376115), (1798, 0.2376115), (1811, 0.2376115), (1824, 0.27756134), (1837, 0.27756134), (1850, 0.27756134), (1863, 0.27756134), (1876, 0.3336599), (1889, 0.3336599)]
+ right: [(1668, 0.18450058), (1681, 0.18450058), (1694, 0.18450058), (1707, 0.18450058), (1720, 0.20771477), (1733, 0.20771477), (1746, 0.20771477), (1759, 0.20771477), (1772, 0.2376115), (1785, 0.2376115), (1798, 0.2376115), (1811, 0.2376115), (1824, 0.27756134), (1837, 0.27756134), (1850, 0.27756134), (1863, 0.27756134), (1876, 0.3336599), (1889, 0.3336599), (1902, 0.3336599), (1915, 0.3336599), (1928, 0.418179), (1941, 0.418179), (1954, 0.418179), (1967, 0.418179), (1980, 0.56004304), (1993, 0.56004304), (2006, 0.56004304), (2019, 0.56004304)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1 stdout ----
+
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1' (3897) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7630:5:
+[(1512, 0.1381737)]
+
+---- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10 stdout ----
+
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (3898) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7628:5:
+assertion `left == right` failed
+  left: []
+ right: [(1928, 0.418179), (1941, 0.418179), (1954, 0.418179), (1967, 0.418179), (1980, 0.56004304), (1993, 0.56004304), (2006, 0.56004304), (2019, 0.56004304)]
+
+
+failures:
+    dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1
+    dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10
+    dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff
+
+test result: FAILED. 2 passed; 3 failed; 0 ignored; 0 measured; 17868 filtered out; finished in 0.24s
+
+error: test failed, to rerun pass `-p lance --lib`
