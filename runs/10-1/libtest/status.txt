@@ -1,0 +1,8 @@
+build_lib_tests rc=0 min=10
+lib_fallback_top_k rc=0 min=0
+lib_dataset_index rc=0 min=0
+lib_pagination_fts rc=0 min=0
+lib_fts_plan_state rc=0 min=0
+lib_exec_fts rc=0 min=0
+lib_scanner rc=0 min=0
+lib_all rc=0 min=7
