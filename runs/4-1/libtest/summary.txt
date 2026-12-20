@@ -1,0 +1,3 @@
+## build_lib_tests
+error: implementation of `FnOnce` is not general enough
+error: could not compile `lance` (lib test) due to 1 previous error

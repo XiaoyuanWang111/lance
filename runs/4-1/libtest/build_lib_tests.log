@@ -1,0 +1,39 @@
+   Compiling lance-jsonb v17.0.0-beta.2 (/home/runner/lance/rust/lance-jsonb)
+   Compiling lance-derive v17.0.0-beta.2 (/home/runner/lance/rust/lance-derive)
+   Compiling lance-bitpacking v17.0.0-beta.2 (/home/runner/lance/rust/compression/bitpacking)
+   Compiling fsst v17.0.0-beta.2 (/home/runner/lance/rust/compression/fsst)
+   Compiling lance-datagen v17.0.0-beta.2 (/home/runner/lance/rust/lance-datagen)
+   Compiling lance-linalg v17.0.0-beta.2 (/home/runner/lance/rust/lance-linalg)
+   Compiling lance-arrow v17.0.0-beta.2 (/home/runner/lance/rust/lance-arrow)
+   Compiling lance-tokenizer v17.0.0-beta.2 (/home/runner/lance/rust/lance-tokenizer)
+   Compiling lance-core v17.0.0-beta.2 (/home/runner/lance/rust/lance-core)
+   Compiling lance-testing v17.0.0-beta.2 (/home/runner/lance/rust/lance-testing)
+   Compiling lance-test-macros v17.0.0-beta.2 (/home/runner/lance/rust/lance-test-macros)
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+   Compiling lance-namespace v17.0.0-beta.2 (/home/runner/lance/rust/lance-namespace)
+   Compiling lance-select v17.0.0-beta.2 (/home/runner/lance/rust/lance-select)
+   Compiling lance-io v17.0.0-beta.2 (/home/runner/lance/rust/lance-io)
+   Compiling lance-datafusion-exec v17.0.0-beta.2 (/home/runner/lance/rust/lance-datafusion-exec)
+   Compiling lance-index-core v17.0.0-beta.2 (/home/runner/lance/rust/lance-index-core)
+   Compiling lance-index-utils v17.0.0-beta.2 (/home/runner/lance/rust/lance-index-utils)
+   Compiling lance-datafusion v17.0.0-beta.2 (/home/runner/lance/rust/lance-datafusion)
+   Compiling lance-encoding v17.0.0-beta.2 (/home/runner/lance/rust/lance-encoding)
+   Compiling lance-file v17.0.0-beta.2 (/home/runner/lance/rust/lance-file)
+   Compiling lance-table v17.0.0-beta.2 (/home/runner/lance/rust/lance-table)
+   Compiling lance-index v17.0.0-beta.2 (/home/runner/lance/rust/lance-index)
+   Compiling lance-table-runtime v17.0.0-beta.2 (/home/runner/lance/rust/lance-table-runtime)
+   Compiling lance-geo v17.0.0-beta.2 (/home/runner/lance/rust/lance-geo)
+   Compiling lance v17.0.0-beta.2 (/home/runner/lance/rust/lance)
+error: implementation of `FnOnce` is not general enough
+   --> rust/lance/src/io/exec/fts/phrase.rs:876:13
+    |
+876 |             stream.stream_in_current_span().boxed(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ implementation of `FnOnce` is not general enough
+    |
+    = note: closure with signature `fn(&'0 [lance_index::scalar::inverted::builder::ScoredDoc]) -> impl futures::Future<Output = std::result::Result<Vec<bool>, lance_core::Error>>` must implement `FnOnce<(&'1 [lance_index::scalar::inverted::builder::ScoredDoc],)>`, for any two lifetimes `'0` and `'1`...
+    = note: ...but it actually implements `FnOnce<(&[lance_index::scalar::inverted::builder::ScoredDoc],)>`
+
+error: could not compile `lance` (lib test) due to 1 previous error
