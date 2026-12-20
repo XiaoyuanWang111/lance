@@ -1,0 +1,26 @@
+== 2026-12-20T06:41:59Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  16G   0B   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   33G  112G  23% /
+/dev/root       145G   33G  112G  23% /
+== 2026-12-20T06:42:42Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T06:42:51Z [0 min] lance branch head ad96ccaf9e1ab97cfc712cdbfaf30c0386bc48f8 (expected ad96ccaf9e1ab97cfc712cdbfaf30c0386bc48f8), base e618740a4443f9fc805027d7c207f89e720efb55
+info: syncing channel updates for 1.98.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: component clippy is up to date
+info: component rustfmt is up to date
+info: downloading component rust-analyzer
+== 2026-12-20T06:43:02Z [1 min] toolchain: rustc 1.98.1 (48a229cea 2026-09-01) / cargo 1.98.1 (797e8a9bc 2026-08-05)
+== 2026-12-20T06:43:02Z [1 min] restored target: none
+== 2026-12-20T06:43:02Z [1 min] start build_index_tests: cargo test --profile ci --locked -p lance-index --lib --no-run
+== 2026-12-20T06:49:07Z [7 min] end build_index_tests rc=0 6 min
+== 2026-12-20T06:49:07Z [7 min] start index_phrase_tests: cargo test --profile ci --locked -p lance-index --lib -- same_position_union phrase
+== 2026-12-20T06:49:20Z [7 min] end index_phrase_tests rc=0 0 min
+== 2026-12-20T06:49:20Z [7 min] start index_lib: timeout 90m cargo test --profile ci --locked -p lance-index --lib
+== 2026-12-20T06:51:19Z [9 min] end index_lib rc=0 1 min
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
+Swap:             15           0          15
+2.5G	/home/runner/fb1-target
+== 2026-12-20T06:51:19Z [9 min] done
