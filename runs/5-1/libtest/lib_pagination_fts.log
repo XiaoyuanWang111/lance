@@ -1,0 +1,31 @@
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+    Finished `ci` profile [unoptimized] target(s) in 0.32s
+     Running unittests src/lib.rs (/home/runner/fb1-target/ci/deps/lance-16c78b2e80e293a7)
+
+running 20 tests
+test dataset::scanner::pagination_fts::tests::native_fts_query_uses_task_pool_and_preserves_ties_and_cursor_pages::case_1_match_query ... ok
+test dataset::scanner::pagination_fts::tests::native_fts_query_uses_task_pool_and_preserves_ties_and_cursor_pages::case_2_phrase_query ... ok
+test dataset::scanner::pagination_fts::tests::memory::mixed_fts_page_keeps_winners_reserved_during_blob_hydration ... ok
+test dataset::scanner::pagination_fts::tests::test_boolean_should_score_is_independent_of_child_delivery_order ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_fast_search_scalar_index_selection_query_mismatch ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_flat_mixed_and_fast_search ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_cold_fragment_reuse_compaction_memory_admission ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_cold_stable_partition_fri_memory_admission ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_legacy_index_uses_general_fallback_exact_traversal ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_compound_and_negative_scores ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_legacy_rowid_segment_on_stable_row_ids ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_phrase_without_positions ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_mixed_high_tie_bounded_indexed_collector ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_query_mismatch_and_fail_closed_guards ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_indexed_match_phrase_fuzzy_and_max_results::case_1 ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_score_alias_autoprojection_blob_budget_no_premature_read ... ok
+test dataset::scanner::pagination_fts::tests::test_last_as_prefix_changes_the_query_fingerprint ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_prefilter_total_hits_projections_and_blobs ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_varwidth_blob_expr_closes_page_before_missing_file ... ok
+test dataset::scanner::pagination_fts::tests::test_fts_pagination_indexed_match_phrase_fuzzy_and_max_results::case_2 ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 17853 filtered out; finished in 0.87s
+
