@@ -1,0 +1,58 @@
+## build_wheel_branch
+## pytest_fallback
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_matches_positions[one_segment-two_terms] - AssertionError: limit_100
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_matches_positions[one_segment-single_term] - AssertionError: limit_100
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_matches_positions[unstemmed-three_terms] - AssertionError: offset
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_top_k_reads_past_first_batch - assert 2 > 2000
+4 failed, 120 passed in 15.72s
+## pytest_scalar_index
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_matches_positions[two_segments-sloppy] - AssertionError: limit_10
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_top_k_reads_past_first_batch - assert 2 > 2000
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_ties_at_cutoff[300-False] - AssertionError: 299
+3 failed, 526 passed in 38.11s
+## ty
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+error[import-not-found]: Cannot resolve imported module `pyarrow.compute`
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+error[import-not-found]: Cannot resolve imported module `PIL`
+error[import-not-found]: Cannot resolve imported module `PIL`
+error[import-not-found]: Cannot resolve imported module `PIL`
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+error[import-not-found]: Cannot resolve imported module `datasets`
+error[import-not-found]: Cannot resolve imported module `numpy`
+error[import-not-found]: Cannot resolve imported module `pandas`
+error[import-not-found]: Cannot resolve imported module `polars`
+error[import-not-found]: Cannot resolve imported module `pydantic`
+error[import-not-found]: Cannot resolve imported module `pydantic`
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+error[import-not-found]: Cannot resolve imported module `pandas.api.typing`
+error[import-not-found]: Cannot resolve imported module `pyarrow.compute`
+error[import-not-found]: Cannot resolve imported module `numpy`
+error[import-not-found]: Cannot resolve imported module `pandas`
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+error[import-not-found]: Cannot resolve imported module `pytest`
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+error[import-not-found]: Cannot resolve imported module `numpy`
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+error[import-not-found]: Cannot resolve imported module `numpy`
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+error[import-not-found]: Cannot resolve imported module `PIL`
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+error[import-not-found]: Cannot resolve imported module `pandas`
+error[unused-ignore-comment]: Unused `ty: ignore` directive
+error[unused-ignore-comment]: Unused `ty: ignore` directive
+error[unused-ignore-comment]: Unused `ty: ignore` directive
+error[unused-ignore-comment]: Unused `ty: ignore` directive
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+## mutate_m4
+## build_wheel_m4
+## pytest_m4
+FAILED python/tests/test_scalar_index.py::test_phrase_without_positions_warns_once - AssertionError: assert 0 == 1
+1 failed, 528 deselected in 0.68s

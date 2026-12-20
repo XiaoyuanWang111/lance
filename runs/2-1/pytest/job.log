@@ -1,0 +1,35 @@
+== 2026-12-20T03:16:53Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  16G   0B   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   33G  112G  23% /
+/dev/root       145G   33G  112G  23% /
+== 2026-12-20T03:17:20Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T03:17:28Z [0 min] lance branch head af332db266cfed5db1b7f97df2a0c19be939ad96 (expected af332db266cfed5db1b7f97df2a0c19be939ad96), base 3b0dc8a085fb546350a8eeff086923373c451017
+info: syncing channel updates for 1.98.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: component clippy is up to date
+info: component rustfmt is up to date
+info: downloading component rust-analyzer
+== 2026-12-20T03:17:36Z [0 min] toolchain: rustc 1.98.1 (48a229cea 2026-09-01) / cargo 1.98.1 (797e8a9bc 2026-08-05)
+== 2026-12-20T03:17:36Z [0 min] restored target: none
+== 2026-12-20T03:17:38Z [0 min] uv: uv 0.14.0 (x86_64-unknown-linux-gnu)
+== 2026-12-20T03:17:39Z [0 min] start build_wheel_branch: timeout 90m .venv-fb1/bin/maturin build --profile ci --compatibility linux -i .venv-fb1/bin/python --out /home/runner/fb1-wheels/ci-branch
+== 2026-12-20T03:24:37Z [7 min] end build_wheel_branch rc=0 6 min
+== 2026-12-20T03:24:41Z [7 min] start pytest_fallback: timeout 30m .venv-fb1/bin/python -m pytest -q -rf -n 2 python/tests/test_scalar_index.py -k phrase_without_positions or phrase_query or code_analyzer
+== 2026-12-20T03:24:57Z [8 min] end pytest_fallback rc=1 0 min
+== 2026-12-20T03:24:57Z [8 min] start pytest_scalar_index: timeout 60m .venv-fb1/bin/python -m pytest -q -rf -n 2 python/tests/test_scalar_index.py
+== 2026-12-20T03:25:36Z [8 min] end pytest_scalar_index rc=1 0 min
+== 2026-12-20T03:25:36Z [8 min] start ty: .venv-fb1/bin/ty check
+== 2026-12-20T03:25:36Z [8 min] end ty rc=1 0 min
+== 2026-12-20T03:25:36Z [8 min] start mutate_m4: mutate m4
+== 2026-12-20T03:25:37Z [8 min] end mutate_m4 rc=0 0 min
+== 2026-12-20T03:25:37Z [8 min] start build_wheel_m4: timeout 60m .venv-fb1/bin/maturin build --profile ci --compatibility linux -i .venv-fb1/bin/python --out /home/runner/fb1-wheels/ci-m4
+== 2026-12-20T03:28:01Z [11 min] end build_wheel_m4 rc=0 2 min
+== 2026-12-20T03:28:02Z [11 min] start pytest_m4: .venv-fb1/bin/python -m pytest -q -rf python/tests/test_scalar_index.py -k warns_once
+== 2026-12-20T03:28:03Z [11 min] end pytest_m4 rc=1 0 min
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           4           0          10          14
+Swap:             15           0          15
+5.6G	/home/runner/fb1-target
+== 2026-12-20T03:28:05Z [11 min] done

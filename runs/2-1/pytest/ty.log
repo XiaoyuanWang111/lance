@@ -1,0 +1,508 @@
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+  --> python/lance/arrow.py:11:8
+   |
+11 | import pyarrow as pa
+   |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow.compute`
+  --> python/lance/arrow.py:12:8
+   |
+12 | import pyarrow.compute as pc
+   |        ^^^^^^^^^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+   --> python/lance/arrow.py:315:14
+    |
+315 |         from pyarrow import fs
+    |              ^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `PIL`
+   --> python/lance/arrow.py:367:18
+    |
+367 |             from PIL import Image
+    |                  ^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `PIL`
+   --> python/lance/arrow.py:431:22
+    |
+431 |                 from PIL import Image
+    |                      ^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `PIL`
+   --> python/lance/arrow.py:565:18
+    |
+565 |             from PIL import Image
+    |                  ^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+   --> python/lance/arrow.py:642:14
+    |
+642 |         from ml_dtypes import bfloat16
+    |              ^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+   --> python/lance/arrow.py:668:14
+    |
+668 |         from ml_dtypes import bfloat16
+    |              ^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `datasets`
+   --> python/lance/dependencies.py:162:12
+    |
+162 |     import datasets
+    |            ^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `numpy`
+   --> python/lance/dependencies.py:163:12
+    |
+163 |     import numpy
+    |            ^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pandas`
+   --> python/lance/dependencies.py:164:12
+    |
+164 |     import pandas
+    |            ^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `polars`
+   --> python/lance/dependencies.py:165:12
+    |
+165 |     import polars
+    |            ^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pydantic`
+   --> python/lance/dependencies.py:231:10
+    |
+231 |     from pydantic import BaseModel
+    |          ^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pydantic`
+   --> python/lance/dependencies.py:239:10
+    |
+239 |     from pydantic import BaseModel
+    |          ^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+ --> python/lance/file.py:8:8
+  |
+8 | import pyarrow as pa
+  |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+  --> python/lance/mem_wal.py:22:8
+   |
+22 | import pyarrow as pa
+   |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+ --> python/lance/schema.py:7:8
+  |
+7 | import pyarrow as pa
+  |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+  --> python/lance/util.py:19:8
+   |
+19 | import pyarrow as pa
+   |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pandas.api.typing`
+  --> python/lance/util.py:27:10
+   |
+27 |     from pandas.api.typing import NaTType
+   |          ^^^^^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow.compute`
+  --> python/lance/util.py:44:20
+   |
+44 |             import pyarrow.compute as pc
+   |                    ^^^^^^^^^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `numpy`
+  --> python/tests/test_arrow.py:12:8
+   |
+12 | import numpy as np
+   |        ^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pandas`
+  --> python/tests/test_arrow.py:13:8
+   |
+13 | import pandas as pd
+   |        ^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+  --> python/tests/test_arrow.py:14:8
+   |
+14 | import pyarrow as pa
+   |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pytest`
+  --> python/tests/test_arrow.py:15:8
+   |
+15 | import pytest
+   |        ^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+  --> python/tests/test_arrow.py:27:6
+   |
+27 | from ml_dtypes import bfloat16
+   |      ^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+   --> python/tests/test_arrow.py:106:10
+    |
+106 |     from ml_dtypes import bfloat16
+    |          ^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+   --> python/tests/test_arrow.py:184:10
+    |
+184 |     from ml_dtypes import bfloat16
+    |          ^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `numpy`
+   --> python/tests/test_arrow.py:209:12
+    |
+209 |     import numpy as np
+    |            ^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+   --> python/tests/test_arrow.py:210:10
+    |
+210 |     from ml_dtypes import bfloat16
+    |          ^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `numpy`
+   --> python/tests/test_arrow.py:322:12
+    |
+322 |     import numpy as np
+    |            ^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `ml_dtypes`
+   --> python/tests/test_arrow.py:323:10
+    |
+323 |     from ml_dtypes import bfloat16
+    |          ^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `PIL`
+   --> python/tests/test_arrow.py:472:14
+    |
+472 |         from PIL import Image
+    |              ^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+  --> python/tests/test_fragment_typing.py:23:8
+   |
+23 | import pyarrow as pa
+   |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+  --> python/tests/test_optimize_typing.py:10:8
+   |
+10 | import pyarrow as pa
+   |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pandas`
+  --> python/tests/test_optional_types_typing.py:17:12
+   |
+17 |     import pandas as pd
+   |            ^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[unused-ignore-comment]: Unused `ty: ignore` directive
+  --> python/tests/test_optional_types_typing.py:31:45
+   |
+31 |         lance.dataset("memory://", asof=1)  # ty: ignore[invalid-argument-type]
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Remove the unused suppression comment
+   |
+30 |         lance.dataset("memory://", version="release")
+   -         lance.dataset("memory://", asof=1)  # ty: ignore[invalid-argument-type]
+31 +         lance.dataset("memory://", asof=1)
+32 |         lance.dataset("memory://", asof=object())  # ty: ignore[invalid-argument-type]
+   |
+
+error[unused-ignore-comment]: Unused `ty: ignore` directive
+  --> python/tests/test_optional_types_typing.py:32:52
+   |
+32 |         lance.dataset("memory://", asof=object())  # ty: ignore[invalid-argument-type]
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Remove the unused suppression comment
+   |
+31 |         lance.dataset("memory://", asof=1)  # ty: ignore[invalid-argument-type]
+   -         lance.dataset("memory://", asof=object())  # ty: ignore[invalid-argument-type]
+32 +         lance.dataset("memory://", asof=object())
+33 |         sanitize_ts(1)  # ty: ignore[invalid-argument-type]
+   |
+
+error[unused-ignore-comment]: Unused `ty: ignore` directive
+  --> python/tests/test_optional_types_typing.py:33:25
+   |
+33 |         sanitize_ts(1)  # ty: ignore[invalid-argument-type]
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Remove the unused suppression comment
+   |
+32 |         lance.dataset("memory://", asof=object())  # ty: ignore[invalid-argument-type]
+   -         sanitize_ts(1)  # ty: ignore[invalid-argument-type]
+33 +         sanitize_ts(1)
+34 |         sanitize_ts(object())  # ty: ignore[invalid-argument-type]
+   |
+
+error[unused-ignore-comment]: Unused `ty: ignore` directive
+  --> python/tests/test_optional_types_typing.py:34:32
+   |
+34 |         sanitize_ts(object())  # ty: ignore[invalid-argument-type]
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Remove the unused suppression comment
+   |
+33 |         sanitize_ts(1)  # ty: ignore[invalid-argument-type]
+   -         sanitize_ts(object())  # ty: ignore[invalid-argument-type]
+34 +         sanitize_ts(object())
+   |
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+ --> python/tests/test_schema.py:9:8
+  |
+9 | import pyarrow as pa
+  |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pytest`
+  --> python/tests/test_schema.py:10:8
+   |
+10 | import pytest
+   |        ^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `pyarrow`
+  --> python/tests/test_udf.py:15:8
+   |
+15 | import pyarrow as pa
+   |        ^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /home/runner/lance/python/python (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /usr/local/lib/python3.14/dist-packages (site-packages)
+info:   4. /usr/lib/python3/dist-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+Found 42 diagnostics
