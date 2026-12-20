@@ -133,7 +133,7 @@ mutate() {
 
 # Each Rust mutation must fail the fallback's top-k test, which passes unmutated.
 mut() {
-  local test=dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k
+  local test=dataset::tests::dataset_fts_phrase_without_positions::test_fts_phrase_without_positions_top_k
   run build_lib_tests timeout 180m $CT -p lance --lib --no-run || return 0
   run mut_base $CT -p lance --lib -- "$test"
   local m
