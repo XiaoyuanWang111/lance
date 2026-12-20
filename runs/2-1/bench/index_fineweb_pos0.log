@@ -1,0 +1,31 @@
+{
+ "lance": "17.0.0-beta.2",
+ "rows": 100000,
+ "fragments": 1,
+ "data_storage_version": "2.2",
+ "with_position": false,
+ "extra": {},
+ "write_s": 1.02,
+ "index_s": 4.2,
+ "data_bytes": 152041579,
+ "index_bytes": 51214750,
+ "peak_rss_mb": 1579,
+ "index_files": [
+  [
+   "d8ada753-9f83-44c8-92dd-1705116ec5d6/metadata.lance",
+   824
+  ],
+  [
+   "d8ada753-9f83-44c8-92dd-1705116ec5d6/part_2_docs.lance",
+   354242
+  ],
+  [
+   "d8ada753-9f83-44c8-92dd-1705116ec5d6/part_2_invert.lance",
+   46447751
+  ],
+  [
+   "d8ada753-9f83-44c8-92dd-1705116ec5d6/part_2_tokens.lance",
+   4411933
+  ]
+ ]
+}

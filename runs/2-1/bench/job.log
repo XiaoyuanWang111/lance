@@ -1,0 +1,89 @@
+== 2026-12-20T03:17:12Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  16G   0B   -1
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   32G  113G  23% /
+/dev/mapper/cow-root  145G   32G  113G  23% /
+== 2026-12-20T03:17:58Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T03:18:06Z [0 min] lance branch head af332db266cfed5db1b7f97df2a0c19be939ad96 (expected af332db266cfed5db1b7f97df2a0c19be939ad96), base 3b0dc8a085fb546350a8eeff086923373c451017
+info: syncing channel updates for 1.98.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: component clippy is up to date
+info: component rustfmt is up to date
+info: downloading component rust-analyzer
+== 2026-12-20T03:18:15Z [1 min] toolchain: rustc 1.98.1 (48a229cea 2026-09-01) / cargo 1.98.1 (797e8a9bc 2026-08-05)
+== 2026-12-20T03:18:15Z [1 min] restored target: none
+== 2026-12-20T03:18:17Z [1 min] uv: uv 0.14.0 (x86_64-unknown-linux-gnu)
+== 2026-12-20T03:18:19Z [1 min] start download_wiki: curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 -o /home/runner/train-00000-of-00041.parquet https://huggingface.co/datasets/wikimedia/wikipedia/resolve/main/20231101.en/train-00000-of-00041.parquet
+== 2026-12-20T03:18:20Z [1 min] end download_wiki rc=0 0 min
+== 2026-12-20T03:18:20Z [1 min] start make_wiki: /home/runner/venv-f1/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/make_wiki100k.py /home/runner/train-00000-of-00041.parquet /home/runner/fb1-data/wiki100k.parquet
+== 2026-12-20T03:18:36Z [1 min] end make_wiki rc=0 0 min
+== 2026-12-20T03:18:36Z [1 min] start download_fineweb: curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 -o /home/runner/000_00000.parquet https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/main/sample/10BT/000_00000.parquet
+== 2026-12-20T03:18:41Z [1 min] end download_fineweb rc=0 0 min
+== 2026-12-20T03:18:41Z [1 min] start make_fineweb: /home/runner/venv-f1/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/make_fineweb100k.py /home/runner/000_00000.parquet /home/runner/fb1-data/fineweb100k.parquet
+== 2026-12-20T03:18:43Z [1 min] end make_fineweb rc=0 0 min
+total 422096
+drwxr-xr-x  2 runner runner      4096 Dec 20 03:18 .
+drwxr-x--- 18 runner runner      4096 Dec 20 03:18 ..
+-rw-r--r--  1 runner runner 194067961 Dec 20 03:18 fineweb100k.parquet
+-rw-r--r--  1 runner runner 238148957 Dec 20 03:18 wiki100k.parquet
+== 2026-12-20T03:18:44Z [1 min] start build_wheel_f1: timeout 120m /home/runner/venv-f1/bin/maturin build --release --compatibility linux -i /home/runner/venv-f1/bin/python --out /home/runner/fb1-wheels/f1
+== 2026-12-20T03:59:36Z [42 min] end build_wheel_f1 rc=0 40 min
+== 2026-12-20T03:59:37Z [42 min] start slop_check_f1: /home/runner/venv-f1/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/slop_check.py
+== 2026-12-20T03:59:37Z [42 min] end slop_check_f1 rc=0 0 min
+== 2026-12-20T03:59:37Z [42 min] start build_wheel_branch: timeout 120m /home/runner/venv-br/bin/maturin build --release --compatibility linux -i /home/runner/venv-br/bin/python --out /home/runner/fb1-wheels/br
+== 2026-12-20T04:28:11Z [70 min] end build_wheel_branch rc=0 28 min
+== 2026-12-20T04:28:12Z [71 min] start index_wiki_pos1: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/build_fts_ds.py /home/runner/fb1-data/wiki100k.parquet /home/runner/fb1-ds/wiki_pos1 1
+== 2026-12-20T04:28:23Z [71 min] end index_wiki_pos1 rc=0 0 min
+== 2026-12-20T04:28:23Z [71 min] start index_wiki_pos0: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/build_fts_ds.py /home/runner/fb1-data/wiki100k.parquet /home/runner/fb1-ds/wiki_pos0 0
+== 2026-12-20T04:28:31Z [71 min] end index_wiki_pos0 rc=0 0 min
+== 2026-12-20T04:28:31Z [71 min] start index_fineweb_pos1: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/build_fts_ds.py /home/runner/fb1-data/fineweb100k.parquet /home/runner/fb1-ds/fineweb_pos1 1
+== 2026-12-20T04:28:38Z [71 min] end index_fineweb_pos1 rc=0 0 min
+== 2026-12-20T04:28:38Z [71 min] start index_fineweb_pos0: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/build_fts_ds.py /home/runner/fb1-data/fineweb100k.parquet /home/runner/fb1-ds/fineweb_pos0 0
+== 2026-12-20T04:28:44Z [71 min] end index_fineweb_pos0 rc=0 0 min
+== 2026-12-20T04:28:44Z [71 min] start index_wikisw_pos1: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/build_fts_ds.py /home/runner/fb1-data/wiki100k.parquet /home/runner/fb1-ds/wikisw_pos1 1 {"remove_stop_words": false}
+== 2026-12-20T04:28:56Z [71 min] end index_wikisw_pos1 rc=0 0 min
+== 2026-12-20T04:28:56Z [71 min] start index_wikisw_pos0: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/build_fts_ds.py /home/runner/fb1-data/wiki100k.parquet /home/runner/fb1-ds/wikisw_pos0 0 {"remove_stop_words": false}
+== 2026-12-20T04:29:04Z [71 min] end index_wikisw_pos0 rc=0 0 min
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   42G  104G  29% /
+== 2026-12-20T04:29:04Z [71 min] start measure_wiki: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py /home/runner/fb1-ds/wiki_pos1 /home/runner/fb1-ds/wiki_pos0 wiki 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:31:04Z [73 min] end measure_wiki rc=0 2 min
+== 2026-12-20T04:31:04Z [73 min] start measure_fineweb: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py /home/runner/fb1-ds/fineweb_pos1 /home/runner/fb1-ds/fineweb_pos0 fineweb 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:32:01Z [74 min] end measure_fineweb rc=0 0 min
+== 2026-12-20T04:32:01Z [74 min] start measure_wikisw: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py /home/runner/fb1-ds/wikisw_pos1 /home/runner/fb1-ds/wikisw_pos0 wikisw 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:35:12Z [78 min] end measure_wikisw rc=0 3 min
+== 2026-12-20T04:35:12Z [78 min] start plans_wiki_f1: /home/runner/venv-f1/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/plans_fb1.py /home/runner/fb1-ds/wiki_pos1 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:35:12Z [78 min] end plans_wiki_f1 rc=0 0 min
+== 2026-12-20T04:35:12Z [78 min] start plans_wiki_br: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/plans_fb1.py /home/runner/fb1-ds/wiki_pos1 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:35:13Z [78 min] end plans_wiki_br rc=0 0 min
+== 2026-12-20T04:35:13Z [78 min] start positional_wiki_f1: /home/runner/venv-f1/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py - /home/runner/fb1-ds/wiki_pos1 wiki-positional-f1 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:35:25Z [78 min] end positional_wiki_f1 rc=0 0 min
+== 2026-12-20T04:35:25Z [78 min] start positional_wiki_br: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py - /home/runner/fb1-ds/wiki_pos1 wiki-positional-br 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:35:38Z [78 min] end positional_wiki_br rc=0 0 min
+== 2026-12-20T04:35:38Z [78 min] start positional_wiki_f1_2: /home/runner/venv-f1/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py - /home/runner/fb1-ds/wiki_pos1 wiki-positional-f1-2 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:35:51Z [78 min] end positional_wiki_f1_2 rc=0 0 min
+== 2026-12-20T04:35:51Z [78 min] start positional_wiki_br_2: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py - /home/runner/fb1-ds/wiki_pos1 wiki-positional-br-2 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:36:04Z [78 min] end positional_wiki_br_2 rc=0 0 min
+== 2026-12-20T04:36:04Z [78 min] start plans_fineweb_f1: /home/runner/venv-f1/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/plans_fb1.py /home/runner/fb1-ds/fineweb_pos1 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:36:04Z [78 min] end plans_fineweb_f1 rc=0 0 min
+== 2026-12-20T04:36:04Z [78 min] start plans_fineweb_br: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/plans_fb1.py /home/runner/fb1-ds/fineweb_pos1 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:36:04Z [78 min] end plans_fineweb_br rc=0 0 min
+== 2026-12-20T04:36:04Z [78 min] start positional_fineweb_f1: /home/runner/venv-f1/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py - /home/runner/fb1-ds/fineweb_pos1 fineweb-positional-f1 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:36:16Z [79 min] end positional_fineweb_f1 rc=0 0 min
+== 2026-12-20T04:36:16Z [79 min] start positional_fineweb_br: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py - /home/runner/fb1-ds/fineweb_pos1 fineweb-positional-br 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:36:28Z [79 min] end positional_fineweb_br rc=0 0 min
+== 2026-12-20T04:36:28Z [79 min] start positional_fineweb_f1_2: /home/runner/venv-f1/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py - /home/runner/fb1-ds/fineweb_pos1 fineweb-positional-f1-2 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:36:40Z [79 min] end positional_fineweb_f1_2 rc=0 0 min
+== 2026-12-20T04:36:40Z [79 min] start positional_fineweb_br_2: /home/runner/venv-br/bin/python -I /home/runner/work/lance/lance/wb/ci_lance/fb1/measure_fb1.py - /home/runner/fb1-ds/fineweb_pos1 fineweb-positional-br-2 7 5 machine learning algorithm artificial intelligence research prime minister new york city university of california united states of the new city:1
+== 2026-12-20T04:36:53Z [79 min] end positional_fineweb_br_2 rc=0 0 min
+194M	/home/runner/fb1-ds/fineweb_pos0
+248M	/home/runner/fb1-ds/fineweb_pos1
+238M	/home/runner/fb1-ds/wiki_pos0
+318M	/home/runner/fb1-ds/wiki_pos1
+241M	/home/runner/fb1-ds/wikisw_pos0
+348M	/home/runner/fb1-ds/wikisw_pos1
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          14           0           0          14
+Swap:             15           0          15
+== 2026-12-20T04:36:53Z [79 min] done
