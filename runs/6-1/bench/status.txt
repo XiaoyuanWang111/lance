@@ -1,0 +1,25 @@
+slop_check_f1 rc=0 min=0
+build_wheel_branch rc=0 min=39
+index_wiki_pos1 rc=0 min=0
+index_wiki_pos0 rc=0 min=0
+index_fineweb_pos1 rc=0 min=0
+index_fineweb_pos0 rc=0 min=0
+index_wikisw_pos1 rc=0 min=0
+index_wikisw_pos0 rc=0 min=0
+measure_wiki rc=0 min=1
+measure_fineweb rc=0 min=0
+measure_wikisw rc=0 min=1
+plans_wiki_f1 rc=0 min=0
+plans_wiki_br rc=0 min=0
+plans_wiki_diff rc=0
+positional_wiki_f1 rc=0 min=0
+positional_wiki_br rc=0 min=0
+positional_wiki_f1_2 rc=0 min=0
+positional_wiki_br_2 rc=0 min=0
+plans_fineweb_f1 rc=0 min=0
+plans_fineweb_br rc=0 min=0
+plans_fineweb_diff rc=0
+positional_fineweb_f1 rc=0 min=0
+positional_fineweb_br rc=0 min=0
+positional_fineweb_f1_2 rc=0 min=0
+positional_fineweb_br_2 rc=0 min=0
