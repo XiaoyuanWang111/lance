@@ -1,0 +1,5 @@
+## clippy
+error: field `details` is never read
+error: could not compile `lance` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `lance` (lib test) due to 1 previous error
