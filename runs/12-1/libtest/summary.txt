@@ -1,0 +1,15 @@
+## build_lib_tests
+## lib_fallback_top_k
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 17907 filtered out; finished in 0.31s
+## lib_dataset_index
+test result: ok. 449 passed; 0 failed; 0 ignored; 0 measured; 17465 filtered out; finished in 18.18s
+## lib_pagination_fts
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 17894 filtered out; finished in 1.47s
+## lib_fts_plan_state
+test result: ok. 292 passed; 0 failed; 0 ignored; 0 measured; 17622 filtered out; finished in 12.13s
+## lib_exec_fts
+test result: ok. 208 passed; 0 failed; 0 ignored; 0 measured; 17706 filtered out; finished in 5.52s
+## lib_scanner
+test result: ok. 610 passed; 0 failed; 0 ignored; 0 measured; 17304 filtered out; finished in 16.08s
+## lib_all
+test result: ok. 17905 passed; 0 failed; 9 ignored; 0 measured; 0 filtered out; finished in 536.44s
