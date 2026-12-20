@@ -1,0 +1,14 @@
+Diff in /home/runner/lance/rust/lance/src/io/exec/fts/phrase_text.rs:177:
+             let reads = candidates
+                 .rows
+                 .chunks(MAX_TEXT_BATCH)
+-                .map(|batch| batch.iter().map(|document| document.row_id).collect::<Vec<_>>())
++                .map(|batch| {
++                    batch
++                        .iter()
++                        .map(|document| document.row_id)
++                        .collect::<Vec<_>>()
++                })
+                 .map(|rows| confirmer.confirm(rows))
+                 .collect::<Vec<_>>();
+             let answers: Vec<bool> = stream::iter(reads)
