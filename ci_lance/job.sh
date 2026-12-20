@@ -64,8 +64,8 @@ setup() {
   cd "$LANCE" || exit 1
   git fetch -q "$WB/fb1.bundle" "fb1/phrase-fallback:branch"
   git checkout -q branch
-  log "lance branch head $(git rev-parse HEAD) (expected $HEAD_SHA), base $(git rev-parse HEAD~1)"
-  [ "$(git rev-parse HEAD)" = "$HEAD_SHA" ] && [ "$(git rev-parse HEAD~1)" = "$BASE" ] || {
+  log "lance branch head $(git rev-parse HEAD) (expected $HEAD_SHA), merge base $(git merge-base HEAD "$BASE"), $(git rev-list --count "$BASE"..HEAD) commits"
+  [ "$(git rev-parse HEAD)" = "$HEAD_SHA" ] && [ "$(git merge-base HEAD "$BASE")" = "$BASE" ] || {
     log "unexpected heads"
     exit 0
   }
