@@ -163,7 +163,15 @@ pytests() {
   uv pip install -q --python $py "$(ls "$WHEELS"/ci-branch/pylance-*.whl)[tests]" >"$OUT/pip_branch.log" 2>&1
   run pytest_fallback timeout 30m $py -m pytest -q -rf -n 2 python/tests/test_scalar_index.py -k "phrase_without_positions or phrase_query or code_analyzer"
   run pytest_scalar_index timeout 60m $py -m pytest -q -rf -n 2 python/tests/test_scalar_index.py
-  uv pip install -q --python $py ty==1.4.0 >/dev/null 2>&1 && run ty .venv-fb1/bin/ty check
+  # `ty` on the touched files, on the branch and on the base (the runner lacks some optional
+  # packages lance's CI installs, so compare the two counts rather than expect zero).
+  if uv pip install -q --python $py ty==1.4.0 >/dev/null 2>&1; then
+    local tyfiles=(python/tests/test_scalar_index.py python/lance/dataset.py)
+    run ty_branch .venv-fb1/bin/ty check --python .venv-fb1 "${tyfiles[@]}"
+    git checkout -q "$BASE" -- "${tyfiles[@]}"
+    run ty_base .venv-fb1/bin/ty check --python .venv-fb1 "${tyfiles[@]}"
+    git checkout -q HEAD -- "${tyfiles[@]}"
+  fi
   cd ..
   run mutate_m4 mutate m4
   cd python || return 0

@@ -9,6 +9,9 @@ For every phrase and limit (10, 100, none) it prints one JSON line:
   exact        the no-position result equals the positional one: the same (_rowid, _score)
                pairs (rows tied on score included);
   same_order   and in the same order;
+  tie_exact    the same except which rows tied at the last score were cut (lance cuts such a
+               tie either way without stable row ids): equal row count, the rows scored above
+               the positional result's last score equal, and no row scored below it;
   rows         result rows;
   rechecks     rows whose text the fallback re-read (phrase_text_rechecks in analyze_plan);
   warm_*_ms    median wall time over warm_rounds queries on an open dataset;
@@ -98,8 +101,23 @@ def rechecks(ds, query, limit):
     plan = ds.scanner(
         columns=["_score"], with_row_id=True, full_text_query=query, limit=limit
     ).analyze_plan()
-    found = re.findall(r"phrase_text_rechecks=(\d+)", plan)
-    return sum(int(value) for value in found) if found else 0
+    # Counts print as "512" or, from a thousand, as "2.01 K" (three digits).
+    found = re.findall(r"phrase_text_rechecks=([\d.]+) ?([KM]?)", plan)
+    scales = {"": 1, "K": 1e3, "M": 1e6}
+    return round(sum(float(value) * scales[scale] for value, scale in found))
+
+
+def tie_exact(actual, expected, bounded):
+    if sorted(actual) == sorted(expected):
+        return True
+    if not bounded or not expected or len(actual) != len(expected):
+        return False
+    cut = min(score for _, score in expected)
+
+    def above(hits):
+        return sorted(hit for hit in hits if hit[1] > cut)
+
+    return above(actual) == above(expected) and all(s >= cut for _, s in actual)
 
 
 def parse_phrase(arg):
@@ -132,6 +150,9 @@ def main():
                 positional_hits = hits(run(positional, query, limit))
                 record["exact"] = sorted(fallback_hits) == sorted(positional_hits)
                 record["same_order"] = fallback_hits == positional_hits
+                record["tie_exact"] = tie_exact(
+                    fallback_hits, positional_hits, limit is not None
+                )
                 record["positional_rows"] = len(positional_hits)
                 record["warm_positional_ms"] = warm_ms(positional, query, limit, rounds)
             record["warm_ms"] = warm_ms(fallback, query, limit, rounds)
