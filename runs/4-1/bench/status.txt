@@ -1,0 +1,2 @@
+slop_check_f1 rc=0 min=0
+build_wheel_branch rc=1 min=16
