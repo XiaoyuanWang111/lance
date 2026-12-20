@@ -1,0 +1,5 @@
+## cargo_fmt_check
+## typos
+## ruff_format_check
+## ruff_check
+All checks passed!
