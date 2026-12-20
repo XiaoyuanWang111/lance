@@ -1,0 +1,48 @@
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+warning: field `details` is never read
+  --> rust/lance/src/index/scalar/inverted/selection.rs:30:9
+   |
+27 | pub(crate) struct ResolvedFtsIndex {
+   |                   ---------------- field in this struct
+...
+30 |     pub details: InvertedIndexDetails,
+   |         ^^^^^^^
+   |
+   = note: `ResolvedFtsIndex` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lance` (lib test) generated 1 warning
+    Finished `ci` profile [unoptimized] target(s) in 1.66s
+     Running unittests src/lib.rs (/home/runner/fb1-target/ci/deps/lance-16c78b2e80e293a7)
+
+running 5 tests
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff ... ok
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_4_all_matches ... ok
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1 ... ok
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10 ... FAILED
+test dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_5_unlimited ... ok
+
+failures:
+
+---- dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10 stdout ----
+
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (14838) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7600:13:
+AnalyzeExec verbose=true, elapsed=29.881487ms, metrics=[]
+  TracedExec, elapsed=29.881487ms, metrics=[]
+    ProjectionExec: elapsed=29.881487ms, expr=[id@2 as id, _score@1 as _score], metrics=[output_rows=10, elapsed_compute=13.27µs, output_bytes=120.0 B, output_batches=1, expr_0_eval_time=1.74µs, expr_1_eval_time=270ns]
+      LanceRead: elapsed=29.857461ms, uri=phrase_positions_false/data, projection=[id], source=stream(_rowaddr), metrics=[output_rows=10, elapsed_compute=65.11µs, output_bytes=200.0 B, output_batches=1, fragments_scanned=2, ranges_scanned=10, rows_scanned=10, bytes_read=1.59 K, iops=2, requests=2]
+        GlobalLimitExec: elapsed=28.086895ms, skip=0, fetch=10, metrics=[output_rows=10, elapsed_compute=6.40µs, output_bytes=120.0 B, output_batches=1]
+          PhraseQuery: elapsed=27.988817ms, column=text, query=the brown foxes, tokenized_query=[("the", 0), ("brown", 1), ("foxes", 2)], metrics=[output_rows=10, elapsed_compute=27.92ms, output_bytes=0.0 B, output_batches=0, index_cache_hits=27, index_cache_misses=0, index_comparisons=6.04 K, index_segments_skipped=0, indices_loaded=0, partitions_searched=1, parts_loaded=0, phrase_text_rechecks=1.54 K, bytes_read=0, iops=0, requests=0, scorer_build_ms=0, fts_segment_bind_duration=1ns, index_cpu_queue_wait_time=1ns, index_distance_topk_time=1ns, index_open_time=1ns, index_partition_load_time=1ns, index_partition_prepare_time=1ns, index_prefilter_wait_time=1ns, index_query_prepare_time=1ns, index_result_materialize_time=1ns, index_search_time=1ns]
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 17868 filtered out; finished in 0.26s
+
+error: test failed, to rerun pass `-p lance --lib`

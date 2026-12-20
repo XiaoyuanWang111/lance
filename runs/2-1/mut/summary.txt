@@ -1,0 +1,49 @@
+## build_lib_tests
+## mut_base
+failures:
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (14838) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7600:13:
+failures:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 17868 filtered out; finished in 0.26s
+error: test failed, to rerun pass `-p lance --lib`
+## mutate_m1
+## mut_m1_build
+## mut_m1_test
+failures:
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_4_all_matches' (15073) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7604:5:
+assertion `left == right` failed
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1' (15070) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7604:5:
+assertion `left == right` failed
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff' (15072) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7604:5:
+assertion `left == right` failed
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (15071) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7600:13:
+failures:
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 17868 filtered out; finished in 0.22s
+error: test failed, to rerun pass `-p lance --lib`
+## mutate_m2
+## mut_m2_build
+## mut_m2_test
+failures:
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff' (15243) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7604:5:
+assertion `left == right` failed
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_4_all_matches' (15244) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7604:5:
+assertion `left == right` failed
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1' (15241) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7604:5:
+assertion `left == right` failed
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (15242) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7600:13:
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_5_unlimited' (15253) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7604:5:
+assertion `left == right` failed
+failures:
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 17868 filtered out; finished in 0.24s
+error: test failed, to rerun pass `-p lance --lib`
+## mutate_m3
+## mut_m3_build
+## mut_m3_test
+failures:
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_3_tied_cutoff' (15416) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7604:5:
+assertion `left == right` failed
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_1_top_1' (15414) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7604:5:
+assertion `left == right` failed
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (15415) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7600:13:
+failures:
+test result: FAILED. 2 passed; 3 failed; 0 ignored; 0 measured; 17868 filtered out; finished in 0.25s
+error: test failed, to rerun pass `-p lance --lib`

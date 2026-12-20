@@ -1,0 +1,20 @@
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of fp16 kernels
+warning: lance-linalg@17.0.0-beta.2: fp16kernels feature is not enabled, skipping build of bf16 kernels
+   Compiling lance v17.0.0-beta.2 (/home/runner/lance/rust/lance)
+warning: field `details` is never read
+  --> rust/lance/src/index/scalar/inverted/selection.rs:30:9
+   |
+27 | pub(crate) struct ResolvedFtsIndex {
+   |                   ---------------- field in this struct
+...
+30 |     pub details: InvertedIndexDetails,
+   |         ^^^^^^^
+   |
+   = note: `ResolvedFtsIndex` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lance` (lib test) generated 1 warning
+    Finished `ci` profile [unoptimized] target(s) in 7m 16s
+  Executable unittests src/lib.rs (/home/runner/fb1-target/ci/deps/lance-16c78b2e80e293a7)

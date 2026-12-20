@@ -1,0 +1,15 @@
+ rust/lance/src/io/exec/fts/phrase.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/rust/lance/src/io/exec/fts/phrase.rs b/rust/lance/src/io/exec/fts/phrase.rs
+index ca908adb2..c23c85792 100644
+--- a/rust/lance/src/io/exec/fts/phrase.rs
++++ b/rust/lance/src/io/exec/fts/phrase.rs
+@@ -758,7 +758,7 @@ impl ExecutionPlan for PhraseQueryExec {
+                     column: column.clone(),
+                     indices: indices.clone(),
+                     tokens: tokens.clone(),
+-                    tokenizer: tokenizer.clone(),
++                    tokenizer: lance_index::scalar::inverted::InvertedIndexParams::default().build()?,
+                     params: params.clone(),
+                     pre_filter: pre_filter.clone(),
+                     metrics: metrics.clone(),

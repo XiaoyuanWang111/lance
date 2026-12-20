@@ -1,0 +1,14 @@
+ rust/lance/src/io/exec/fts/phrase_text.rs | 1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/rust/lance/src/io/exec/fts/phrase_text.rs b/rust/lance/src/io/exec/fts/phrase_text.rs
+index da312de8e..e6c0e1bea 100644
+--- a/rust/lance/src/io/exec/fts/phrase_text.rs
++++ b/rust/lance/src/io/exec/fts/phrase_text.rs
+@@ -170,6 +170,7 @@ impl PhraseTextSearch {
+         let mut searched = limit.saturating_mul(2).max(MIN_CANDIDATES);
+         loop {
+             let mut candidates = self.candidates(Some(searched)).await?;
++            candidates.rows.sort_by_key(|document| document.row_id);
+             let mut confirmed = 0;
+             let mut walk = 0;
+             while walk < candidates.rows.len() && confirmed < limit {
