@@ -1,0 +1,112 @@
+# Build and test venue for XiaoyuanWang111's lance pull requests (not part of lance).
+# A push to ci/lance runs ci_lance/job.sh once per task listed in ci_lance/TASKS, in
+# parallel jobs; everything a job writes under $OUT is committed to the branch
+# ci/lance-results as runs/<run number>-<attempt>/<task>/.
+name: lance-ci
+on:
+  push:
+    branches: [ci/lance]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lance-ci
+  cancel-in-progress: false
+jobs:
+  run:
+    # Only in this public fork: never on a private repository, where minutes are metered.
+    if: github.repository == 'XiaoyuanWang111/lance' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - task: smoke
+            minutes: 10
+          - task: bench
+            minutes: 220
+          - task: tests
+            minutes: 180
+          - task: lint
+            minutes: 150
+          - task: libtest
+            minutes: 285
+          - task: libmain
+            minutes: 90
+            cache: libtest
+          - task: pytest
+            minutes: 150
+          - task: pyfull
+            minutes: 120
+            cache: pytest
+          - task: benchplans
+            minutes: 90
+            cache: bench
+          - task: fmt
+            minutes: 30
+            cache: lint
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wb
+      - name: Select
+        id: sel
+        run: |
+          # ci_lance/TASKS lists the tasks this push runs (all four when absent).
+          if [ ! -f wb/ci_lance/TASKS ] || grep -qw "${{ matrix.task }}" wb/ci_lance/TASKS; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Free disk
+        if: steps.sel.outputs.run == 'yes'
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/hostedtoolcache
+          df -h / /mnt || true
+      - uses: actions/cache@v4
+        if: steps.sel.outputs.run == 'yes'
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            ~/lt1-target
+          key: lt1-${{ matrix.cache || matrix.task }}-07677997-v1
+          restore-keys: |
+            lt1-${{ matrix.cache || matrix.task }}-
+      - name: Job
+        if: steps.sel.outputs.run == 'yes'
+        env:
+          OUT: ${{ github.workspace }}/out
+        run: |
+          mkdir -p "$OUT"
+          bash wb/ci_lance/job.sh "${{ matrix.task }}" 2>&1 | tee "$OUT/job.log"
+          exit "${PIPESTATUS[0]}"
+      - name: Push results
+        if: always() && steps.sel.outputs.run == 'yes'
+        env:
+          OUT: ${{ github.workspace }}/out
+          TASK: ${{ matrix.task }}
+        run: |
+          set -uo pipefail
+          run_id="${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          cd wb
+          git config user.name "Xiaoyuan Wang"
+          git config user.email "174581044+XiaoyuanWang111@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin ci/lance-results; then
+              git checkout -q -f -B results FETCH_HEAD
+            else
+              git checkout -q --orphan results
+              git rm -rfq . || true
+            fi
+            mkdir -p "runs/$run_id/$TASK"
+            cp -r "$OUT"/. "runs/$run_id/$TASK/"
+            find "runs/$run_id/$TASK" -type f -size +4M -delete
+            git add runs
+            git commit -qm "Add lance CI run $run_id $TASK (${GITHUB_SHA::8})" || true
+            if git push -q origin HEAD:ci/lance-results; then
+              exit 0
+            fi
+            sleep $((attempt * 7))
+          done
+          exit 1
