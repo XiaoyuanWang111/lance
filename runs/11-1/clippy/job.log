@@ -1,0 +1,9 @@
+== 2026-12-20T11:06:27Z [0 min] runner: 4 vCPU, 15 GiB
+NAME              TYPE SIZE USED PRIO
+/mnt/swapfile.fb1 file  16G   0B   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   33G  112G  23% /
+/dev/root       145G   33G  112G  23% /
+== 2026-12-20T11:07:08Z [0 min] protoc: libprotoc 3.21.12
+== 2026-12-20T11:07:18Z [0 min] lance branch head da5d26e36e376868292251fe7775d2a5a639de25 (expected da5d26e36e376868292251fe7775d2a5a639de25), base 271a8935481ecc53ea05a0fb1b101099af37e154
+== 2026-12-20T11:07:18Z [0 min] unexpected heads
