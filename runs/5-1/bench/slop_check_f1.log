@@ -1,0 +1,6 @@
+[2026-12-20T05:21:19Z WARN  lance::dataset::scanner::plan] Deprecation warning, this behavior will change in the future. This search specified output columns but did not include `_score`.  Currently the `_score` column will be included.  In the future it will not.  Call `disable_scoring_autoprojection` to adopt the future behavior and avoid this warning
+lance 17.0.0-beta.2
+slop=0 indexed=[1] flat=[1]
+slop=1 indexed=[1, 2] flat=[1, 2]
+slop=2 indexed=[1, 2] flat=[0, 1, 2]
+slop=3 indexed=[1, 2, 3] flat=[0, 1, 2, 3]
