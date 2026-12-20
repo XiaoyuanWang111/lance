@@ -1,0 +1,27 @@
+## build_lib_tests
+## lib_fallback_top_k
+failures:
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (14985) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7600:13:
+failures:
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 17866 filtered out; finished in 0.32s
+error: test failed, to rerun pass `-p lance --lib`
+## lib_dataset_index
+failures:
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (15963) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7600:13:
+failures:
+test result: FAILED. 453 passed; 1 failed; 0 ignored; 0 measured; 17419 filtered out; finished in 19.90s
+error: test failed, to rerun pass `-p lance --lib`
+## lib_pagination_fts
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 17853 filtered out; finished in 1.41s
+## lib_fts_plan_state
+test result: ok. 287 passed; 0 failed; 0 ignored; 0 measured; 17586 filtered out; finished in 13.18s
+## lib_exec_fts
+test result: ok. 203 passed; 0 failed; 0 ignored; 0 measured; 17670 filtered out; finished in 5.41s
+## lib_scanner
+test result: ok. 610 passed; 0 failed; 0 ignored; 0 measured; 17263 filtered out; finished in 15.35s
+## lib_all
+failures:
+thread 'dataset::tests::dataset_index::test_fts_phrase_without_positions_top_k::case_2_top_10' (37940) panicked at rust/lance/src/dataset/tests/dataset_index.rs:7600:13:
+failures:
+test result: FAILED. 17863 passed; 1 failed; 9 ignored; 0 measured; 0 filtered out; finished in 657.23s
+error: test failed, to rerun pass `-p lance --lib`
