@@ -1,0 +1,112 @@
+== machine learning algorithm limit=10
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=10
+      PhraseQuery: column=text, query=machine learning algorithm
+== machine learning algorithm limit=100
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=100
+      PhraseQuery: column=text, query=machine learning algorithm
+== machine learning algorithm limit=None
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    PhraseQuery: column=text, query=machine learning algorithm
+== artificial intelligence research limit=10
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=10
+      PhraseQuery: column=text, query=artificial intelligence research
+== artificial intelligence research limit=100
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=100
+      PhraseQuery: column=text, query=artificial intelligence research
+== artificial intelligence research limit=None
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    PhraseQuery: column=text, query=artificial intelligence research
+== prime minister limit=10
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=10
+      PhraseQuery: column=text, query=prime minister
+== prime minister limit=100
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=100
+      PhraseQuery: column=text, query=prime minister
+== prime minister limit=None
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    PhraseQuery: column=text, query=prime minister
+== new york city limit=10
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=10
+      PhraseQuery: column=text, query=new york city
+== new york city limit=100
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=100
+      PhraseQuery: column=text, query=new york city
+== new york city limit=None
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    PhraseQuery: column=text, query=new york city
+== university of california limit=10
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=10
+      PhraseQuery: column=text, query=university of california
+== university of california limit=100
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=100
+      PhraseQuery: column=text, query=university of california
+== university of california limit=None
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    PhraseQuery: column=text, query=university of california
+== united states limit=10
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=10
+      PhraseQuery: column=text, query=united states
+== united states limit=100
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=100
+      PhraseQuery: column=text, query=united states
+== united states limit=None
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    PhraseQuery: column=text, query=united states
+== of the limit=10
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=10
+      PhraseQuery: column=text, query=of the
+== of the limit=100
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=100
+      PhraseQuery: column=text, query=of the
+== of the limit=None
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    PhraseQuery: column=text, query=of the
+== new city:1 limit=10
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=10
+      PhraseQuery: column=text, query=new city
+== new city:1 limit=100
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    GlobalLimitExec: skip=0, fetch=100
+      PhraseQuery: column=text, query=new city
+== new city:1 limit=None
+ProjectionExec: expr=[_score@2 as _score, _rowid@0 as _rowid]
+  AddRowIdExec
+    PhraseQuery: column=text, query=new city
