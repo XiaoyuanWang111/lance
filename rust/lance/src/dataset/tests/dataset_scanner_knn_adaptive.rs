@@ -21,7 +21,7 @@ use futures::TryStreamExt;
 use lance_arrow::FixedSizeListArrayExt;
 use lance_core::{ROW_ADDR, ROW_ID};
 use lance_datafusion::exec::{ExecutionSummaryCounts, execute_plan};
-use lance_datafusion::utils::INDEX_SEGMENTS_SKIPPED_METRIC;
+use lance_datafusion::utils::{INDEX_SEGMENTS_SKIPPED_METRIC, PARTITIONS_SEARCHED_METRIC};
 use lance_datagen::{BatchCount, Dimension, RowCount, array, gen_batch};
 use lance_index::IndexType;
 use lance_index::optimize::OptimizeOptions;
@@ -1251,74 +1251,133 @@ async fn test_batch_knn_adaptive_distance_range_matches_single(
     }
 }
 
-/// When the prefilter allows `k` rows or fewer, late search can return the
-/// allowed rows it has not reached instead of probing further. It does not apply
-/// a distance range to them, so a query with a range must probe for them instead.
+/// When the prefilter allows `k` rows or fewer, late search returns the allowed
+/// rows it has not reached instead of probing further. A distance range applies to
+/// their exact distances, as in a flat search, and does not make the query probe
+/// every partition.
+#[rstest]
+#[case::flat_l2("IVF_FLAT", MetricType::L2, None)]
+#[case::refined_pq_l2("IVF_PQ", MetricType::L2, Some(1))]
+#[case::refined_sq_cosine("IVF_SQ", MetricType::Cosine, Some(1))]
 #[tokio::test]
-async fn test_knn_adaptive_fewer_than_k_match_keeps_distance_range() {
-    let dataset = adaptive_batch_dataset("IVF_FLAT", false, MetricType::L2).await;
+async fn test_knn_adaptive_fewer_than_k_match_keeps_distance_range(
+    #[case] index_type: &str,
+    #[case] metric: MetricType,
+    #[case] refine_factor: Option<u32>,
+    #[values((true, false), (false, true), (true, true))] (has_lower, has_upper): (bool, bool),
+) {
+    let dataset = adaptive_batch_dataset(index_type, false, metric).await;
     let query_values = adaptive_batch_queries(&dataset).await;
     let queries = FixedSizeListArray::try_new_from_values(
-        Float32Array::from(query_values.clone()),
+        Float32Array::from(query_values),
         ADAPTIVE_DIM as i32,
     )
     .unwrap();
-    let k = 10;
-    // Only 5 rows match, fewer than k.
-    let filter = Some("i < 5");
-
-    for ((lower, upper), is_batch) in
-        itertools::iproduct!([(None, Some(0.01)), (Some(0.5), None)], [false, true])
-    {
-        let batch = if is_batch {
-            let mut scan = dataset.scan();
-            configure_adaptive_scan(&mut scan, &queries, k, filter, None, true);
-            scan.distance_range(lower, upper);
-            Some(scan.try_into_batch().await.unwrap())
-        } else {
-            None
-        };
-
-        for query_index in 0..ADAPTIVE_QUERIES {
-            let query = Float32Array::from(
-                query_values[query_index * ADAPTIVE_DIM..(query_index + 1) * ADAPTIVE_DIM].to_vec(),
-            );
-            let indexed = match &batch {
-                Some(batch) => rows_for_query(batch, query_index),
-                None => {
-                    let mut scan = dataset.scan();
-                    configure_adaptive_scan(&mut scan, &query, k, filter, None, true);
-                    scan.distance_range(lower, upper);
-                    scan.try_into_batch().await.unwrap()
-                }
-            };
-            let mut flat_scan = dataset.scan();
-            configure_adaptive_scan(&mut flat_scan, &query, k, filter, None, false);
-            flat_scan.distance_range(lower, upper);
-            let flat = flat_scan.try_into_batch().await.unwrap();
-
-            let rows = |batch: &RecordBatch| {
-                let mut rows = batch["i"].as_primitive::<Int32Type>().values().to_vec();
-                rows.sort_unstable();
-                rows
-            };
-            assert_eq!(
-                rows(&indexed),
-                rows(&flat),
-                "{lower:?}..{upper:?} batch={is_batch} query {query_index}: \
-                 indexed rows must match a flat search, got distances {:?}",
-                indexed[DIST_COL].as_primitive::<Float32Type>().values()
-            );
-            for distance in indexed[DIST_COL].as_primitive::<Float32Type>().values() {
-                assert!(
-                    lower.is_none_or(|lower| *distance >= lower)
-                        && upper.is_none_or(|upper| *distance < upper),
-                    "{lower:?}..{upper:?} batch={is_batch} query {query_index}: \
-                     distance {distance} is outside the range"
-                );
-            }
+    // Only 9 rows match, fewer than k.
+    let (k, filter) = (10, Some("i < 9"));
+    let search = async |query: &dyn Array, (lower, upper), use_index| {
+        let stats = Arc::new(Mutex::new(ExecutionSummaryCounts::default()));
+        let collected = stats.clone();
+        let mut scan = dataset.scan();
+        configure_adaptive_scan(&mut scan, query, k, filter, None, use_index);
+        scan.distance_metric(metric);
+        scan.distance_range(lower, upper);
+        if let Some(factor) = refine_factor {
+            scan.refine(factor);
         }
+        if use_index {
+            // Late search starts after the nearest partition.
+            scan.search_effort(0.0).unwrap();
+        }
+        scan.scan_stats_callback(Arc::new(move |summary| {
+            *collected.lock().unwrap() = summary.clone();
+        }));
+        let batch = scan.try_into_batch().await.unwrap();
+        let partitions = stats
+            .lock()
+            .unwrap()
+            .all_counts
+            .get(PARTITIONS_SEARCHED_METRIC)
+            .copied();
+        (batch, partitions.unwrap_or_default())
+    };
+    let rows = |batch: &RecordBatch| {
+        let distances = batch[DIST_COL].as_primitive::<Float32Type>().values();
+        let ids = batch["i"].as_primitive::<Int32Type>().values();
+        ids.iter()
+            .copied()
+            .zip(distances.iter().copied())
+            .collect::<Vec<_>>()
+    };
+
+    let check = |indexed: &RecordBatch, flat: &RecordBatch, name: &str| {
+        let (indexed, flat) = (rows(indexed), rows(flat));
+        assert_eq!(indexed.len(), flat.len(), "{name}: {indexed:?} {flat:?}");
+        for ((id, distance), (flat_id, flat_distance)) in indexed.iter().zip(&flat) {
+            assert_eq!(id, flat_id, "{name}");
+            approx::assert_relative_eq!(distance, flat_distance, max_relative = 1e-3);
+        }
+    };
+
+    // Between the third and fourth, and the seventh and eighth of the nine rows.
+    let (all, _) = search(&queries.value(0), (None, None), false).await;
+    let distances = all[DIST_COL].as_primitive::<Float32Type>().values();
+    let middle = |rank: usize| (distances[rank] + distances[rank + 1]) / 2.0;
+    let range = (has_lower.then(|| middle(2)), has_upper.then(|| middle(6)));
+
+    let (batch, batch_partitions) = search(&queries, range, true).await;
+    // Queries of a batch can share their nearest partition.
+    assert!(batch_partitions <= queries.len(), "{batch_partitions}");
+    let mut num_in_range = 0;
+    for query_index in 0..queries.len() {
+        let query = queries.value(query_index);
+        let (flat, _) = search(&query, range, false).await;
+        num_in_range += flat.num_rows();
+        let (single, partitions) = search(&query, range, true).await;
+        assert_eq!(partitions, 1, "single query {query_index}");
+        check(&single, &flat, "single");
+        check(&rows_for_query(&batch, query_index), &flat, "batch");
     }
+    assert!(
+        (1..9 * queries.len()).contains(&num_in_range),
+        "the range must split the rows"
+    );
+}
+
+/// A refined search applies the upper bound to the exact distances. A row of a
+/// probed partition that only its approximate distance puts beyond the bound must
+/// come back once, not a second time from late search.
+#[tokio::test]
+async fn test_knn_adaptive_fewer_than_k_match_returns_refined_rows_once() {
+    let dataset = adaptive_batch_dataset("IVF_PQ", false, MetricType::L2).await;
+    let query_values = adaptive_batch_queries(&dataset).await;
+    // Only the row that the query was made from is this near.
+    let upper = 1.5 * ADAPTIVE_DIM as f32 * 0.01 * 0.01;
+    let mut num_beyond = 0;
+    for (row, query) in query_values.chunks(ADAPTIVE_DIM).enumerate() {
+        let query = Float32Array::from(query.to_vec());
+        let filter = format!("i IN ({row}, 700, 1300)");
+        let mut scan = dataset.scan();
+        configure_adaptive_scan(&mut scan, &query, 10, Some(&filter), Some(1), true);
+        let approximate = scan.try_into_batch().await.unwrap();
+        let ids = approximate["i"].as_primitive::<Int32Type>().values();
+        let position = ids.iter().position(|id| *id == row as i32).unwrap();
+        let distances = approximate[DIST_COL].as_primitive::<Float32Type>();
+        num_beyond += usize::from(distances.value(position) >= upper);
+
+        let mut scan = dataset.scan();
+        configure_adaptive_scan(&mut scan, &query, 10, Some(&filter), None, true);
+        scan.distance_range(None, Some(upper));
+        scan.refine(1);
+        scan.search_effort(0.0).unwrap();
+        let refined = scan.try_into_batch().await.unwrap();
+        assert_eq!(
+            refined["i"].as_primitive::<Int32Type>().values(),
+            &[row as i32],
+            "query {row}"
+        );
+    }
+    assert!(num_beyond > 0, "no approximate distance beyond the bound");
 }
 
 /// When the prefilter allows `k` rows or fewer, late search returns the allowed

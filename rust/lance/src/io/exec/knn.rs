@@ -962,6 +962,9 @@ struct ANNIvfEarlySearchResults {
     /// if the searches applied the bound.
     deferred_upper_bound: Option<f32>,
     initial_ids: Mutex<Vec<u64>>,
+    /// Rows of the initial search that lie beyond `deferred_upper_bound`. They do
+    /// not count as found, but refinement receives them.
+    deferred_ids: Mutex<Vec<u64>>,
     /// The rows counted so far, when the index can return a row more than once.
     ///
     /// A multivector index stores one entry per vector of a row, all under that
@@ -982,6 +985,7 @@ impl ANNIvfEarlySearchResults {
             deferred_upper_bound: None,
             // k can exceed the number of indexed rows. Allocate as results arrive.
             initial_ids: Mutex::new(Vec::new()),
+            deferred_ids: Mutex::new(Vec::new()),
             distinct_rows: None,
             num_results_found: AtomicUsize::new(0),
             deltas_remaining: AtomicUsize::new(deltas_remaining),
@@ -1005,16 +1009,29 @@ impl ANNIvfEarlySearchResults {
     /// Row ids of the hits in `batch` that count as found.
     fn found_ids(&self, batch: &RecordBatch) -> impl Iterator<Item = u64> {
         let upper_bound = self.deferred_upper_bound;
+        Self::ids_where(batch, move |distance| {
+            upper_bound.is_none_or(|upper| distance < upper)
+        })
+    }
+
+    fn ids_where(
+        batch: &RecordBatch,
+        is_selected: impl Fn(f32) -> bool,
+    ) -> impl Iterator<Item = u64> {
         let distances = batch[DIST_COL].as_primitive::<Float32Type>().values();
         let row_ids = batch[ROW_ID].as_primitive::<UInt64Type>().values();
         distances
             .iter()
             .zip(row_ids)
-            .filter(move |(distance, _)| upper_bound.is_none_or(|upper| **distance < upper))
+            .filter(move |(distance, _)| is_selected(**distance))
             .map(|(_, row_id)| *row_id)
     }
 
     fn record_batch(&self, batch: &RecordBatch) {
+        if let Some(upper) = self.deferred_upper_bound {
+            let beyond = Self::ids_where(batch, |distance| distance >= upper);
+            self.deferred_ids.lock().unwrap().extend(beyond);
+        }
         let mut initial_ids = self.initial_ids.lock().unwrap();
         if let Some(distinct_rows) = &self.distinct_rows {
             let mut distinct_rows = distinct_rows.lock().unwrap();
@@ -1153,7 +1170,7 @@ impl UnseenRowSource {
     }
 
     /// Score the allowed rows that the fewer-than-k shortcut found unprobed against
-    /// each query vector of `keys`.
+    /// each query vector of `keys`, and keep those in the distance range of `query`.
     ///
     /// They are ranked by distance against the rows of the probed partitions,
     /// against unindexed rows and, in a multivector search, summed with the
@@ -1164,7 +1181,7 @@ impl UnseenRowSource {
     /// matches such a row, so it is left out here too. See [`indexable_vectors`].
     async fn score(
         &self,
-        column: &str,
+        query: &Query,
         identifiers: &[u64],
         keys: Vec<ArrayRef>,
         index: &dyn VectorIndex,
@@ -1173,9 +1190,11 @@ impl UnseenRowSource {
             return Ok(vec![Vec::new(); keys.len()]);
         }
         // The take may omit or reorder rows, so go by the identity it returns.
+        let column = &query.column;
         let (identifiers, batch) =
             take_unseen_vectors(&self.dataset, column, identifiers, self.address_domain).await?;
         let vectors = KNNVectorDistanceExec::resolve_vector_column(&batch, column)?;
+        let (lower, upper) = (query.lower_bound, query.upper_bound);
         let metric = index.metric_type();
         let (native_scale, _) = vector_index_distance_scales(metric, [index.index_type()], []);
         spawn_cpu(move || {
@@ -1199,9 +1218,12 @@ impl UnseenRowSource {
                         .zip(identifiers.values())
                         .zip(&indexable)
                         .filter_map(|((distance, identifier), is_indexable)| {
-                            let distance =
-                                distance.filter(|distance| *is_indexable && !distance.is_nan())?;
-                            Some((distance * native_scale, *identifier))
+                            let distance = distance? * native_scale;
+                            let is_match = *is_indexable
+                                && !distance.is_nan()
+                                && lower.is_none_or(|lower| distance >= lower)
+                                && upper.is_none_or(|upper| distance < upper);
+                            is_match.then_some((distance, *identifier))
                         })
                         .collect())
                 })
@@ -1219,8 +1241,6 @@ struct LateSearchBudget {
     k: usize,
     /// Upper bound on the rows the prefilter allows, when the mask knows it.
     prefilter_rows: Option<usize>,
-    /// Whether the query bounds the distance of its rows.
-    has_distance_range: bool,
 }
 
 impl LateSearchBudget {
@@ -1228,15 +1248,7 @@ impl LateSearchBudget {
         Self {
             k,
             prefilter_rows: prefilter_mask.max_len().map(|len| len as usize),
-            has_distance_range: false,
         }
-    }
-
-    /// Record whether `query` has a distance range. The shortcut does not apply
-    /// one to the rows it returns, so such a query probes for them.
-    fn with_distance_range_of(mut self, query: &Query) -> Self {
-        self.has_distance_range = query.lower_bound.is_some() || query.upper_bound.is_some();
-        self
     }
 
     /// Rows after which a query probes no further: `k`, or fewer when the
@@ -1245,13 +1257,11 @@ impl LateSearchBudget {
         self.prefilter_rows.unwrap_or(usize::MAX).min(self.k)
     }
 
-    /// An unbounded query can fit the entire mask, but probing hasn't found
-    /// every allowed row. This is a cardinality test, not an ownership proof.
-    fn has_small_unbounded_remainder(&self, found: usize) -> bool {
-        !self.has_distance_range
-            && self
-                .prefilter_rows
-                .is_some_and(|rows| found < rows && rows <= self.k)
+    /// The query can return every allowed row, but probing hasn't found all of
+    /// them. This is a cardinality test, not an ownership proof.
+    fn has_small_remainder(&self, found: usize) -> bool {
+        self.prefilter_rows
+            .is_some_and(|rows| found < rows && rows <= self.k)
     }
 
     async fn can_emit_from_mask(
@@ -1260,7 +1270,7 @@ impl LateSearchBudget {
         mask: &RowAddrMask,
         source: Option<&UnseenRowSource>,
     ) -> bool {
-        self.has_small_unbounded_remainder(found)
+        self.has_small_remainder(found)
             && match source {
                 Some(source) => source.has_exclusive_coverage(mask).await,
                 None => cfg!(test), // Only synthetic test indices have no backing dataset.
@@ -2767,9 +2777,7 @@ impl ANNIvfSubIndexExec {
             // We know the prefilter should be ready at this point so we shouldn't
             // need to call wait_for_ready
             let prefilter_mask = global_prefilter.mask();
-            let mut budget =
-                LateSearchBudget::new(&prefilter_mask, query.k).with_distance_range_of(&query);
-            budget.has_distance_range |= state.deferred_upper_bound.is_some();
+            let budget = LateSearchBudget::new(&prefilter_mask, query.k);
 
             // Quantized refinement must score every returned row.
             if quantized_refine_factor.is_none()
@@ -2804,7 +2812,12 @@ impl ANNIvfSubIndexExec {
                     if should_emit {
                         let found_addrs = {
                             let initial_addrs = state.initial_ids.lock().unwrap();
-                            HashSet::<_>::from_iter(initial_addrs.iter().copied())
+                            let deferred_addrs = state.deferred_ids.lock().unwrap();
+                            initial_addrs
+                                .iter()
+                                .chain(deferred_addrs.iter())
+                                .copied()
+                                .collect::<HashSet<_>>()
                         };
                         let not_found_addrs = prefilter_addrs
                             .into_iter()
@@ -2817,7 +2830,7 @@ impl ANNIvfSubIndexExec {
                             Some(source) => {
                                 let keys = vec![query.key.clone()];
                                 let scored = source
-                                    .score(&query.column, &not_found_addrs, keys, index.as_ref())
+                                    .score(&query, &not_found_addrs, keys, index.as_ref())
                                     .await;
                                 match scored {
                                     Ok(scored) => scored.concat(),
@@ -3694,9 +3707,12 @@ impl ExecutionPlan for ANNIvfSubIndexExec {
                             && m.saturating_mul(vector_byte_width)
                                 <= direct_take::MAX_DIRECT_TAKE_BYTES
                         {
-                            let budget = LateSearchBudget::new(&mask, original_query.k)
-                                .with_distance_range_of(&original_query);
-                            if !budget.has_small_unbounded_remainder(0)
+                            let budget = LateSearchBudget::new(&mask, original_query.k);
+                            // With a distance range, reading every allowed row stays an
+                            // option even when late search could return them unprobed.
+                            let has_distance_range = original_query.lower_bound.is_some()
+                                || original_query.upper_bound.is_some();
+                            if (has_distance_range || !budget.has_small_remainder(0))
                                 && let Some(take_io) = direct_take::estimate_take_io(
                                     ds.as_ref(),
                                     mask.as_ref(),
@@ -3905,7 +3921,9 @@ impl ExecutionPlan for ANNIvfSubIndexExec {
                                         );
                                     }
 
-                                    if !budget.has_small_unbounded_remainder(found_so_far) {
+                                    if has_distance_range
+                                        || !budget.has_small_remainder(found_so_far)
+                                    {
                                         let needed = budget.stop_at().saturating_sub(found_so_far);
                                         let rem_matching = m.saturating_sub(found_so_far).max(1);
                                         let mut exp_cold_probes = 0usize;
@@ -8129,28 +8147,28 @@ mod tests {
 
         let few = LateSearchBudget::new(&allow(&[1, 2]), k);
         assert_eq!(few.stop_at(), 2);
-        assert!(few.has_small_unbounded_remainder(0));
-        assert!(few.has_small_unbounded_remainder(1));
+        assert!(few.has_small_remainder(0));
+        assert!(few.has_small_remainder(1));
         assert!(
-            !few.has_small_unbounded_remainder(2),
+            !few.has_small_remainder(2),
             "every allowed row is already found"
         );
 
         let exactly_k = LateSearchBudget::new(&allow(&[1, 2, 3, 4]), k);
         assert_eq!(exactly_k.stop_at(), k);
-        assert!(exactly_k.has_small_unbounded_remainder(3));
-        assert!(!exactly_k.has_small_unbounded_remainder(4));
+        assert!(exactly_k.has_small_remainder(3));
+        assert!(!exactly_k.has_small_remainder(4));
 
         let many = LateSearchBudget::new(&allow(&[1, 2, 3, 4, 5]), k);
         assert_eq!(many.stop_at(), k);
         assert!(
-            !many.has_small_unbounded_remainder(0),
+            !many.has_small_remainder(0),
             "more than k rows must be ranked"
         );
 
         let nothing = LateSearchBudget::new(&RowAddrMask::allow_nothing(), k);
         assert_eq!(nothing.stop_at(), 0);
-        assert!(!nothing.has_small_unbounded_remainder(0));
+        assert!(!nothing.has_small_remainder(0));
 
         let mut whole_fragment = RowAddrTreeMap::new();
         whole_fragment.insert_fragment(0);
@@ -8160,7 +8178,7 @@ mod tests {
         ] {
             let budget = LateSearchBudget::new(&uncounted, k);
             assert_eq!(budget.stop_at(), k);
-            assert!(!budget.has_small_unbounded_remainder(0));
+            assert!(!budget.has_small_remainder(0));
         }
     }
 

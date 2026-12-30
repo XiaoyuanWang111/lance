@@ -345,7 +345,7 @@ async fn test_direct_take_fires_on_clustered_cold_and_matches_flat_with_bad_vect
     }
 
     // 2. Distance range [lower_bound, upper_bound) parity on quantized Cosine scale!
-    // Even with k=200 >= 128, distance_range disables the unseen-row shortcut so O6A fires.
+    // Even with k=200 >= 128, where the unseen-row shortcut applies too, a range keeps O6A.
     let lb = flat_finite[2].1;
     let ub = flat_finite[7].1;
     let (ann_r, flat_r, direct_rows_r, parts_r) = run_ann_and_flat_parity(
